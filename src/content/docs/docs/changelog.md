@@ -6,6 +6,12 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
+## 0.14.21
+
+Released 2026-12-10. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.14.21)
+
+**Full Changelog**: https://github.com/Aethar01/onon/compare/0.14.20...0.14.21
+
 ## 0.14.20
 
 Released 2026-11-24. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.14.20)

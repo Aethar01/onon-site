@@ -1,47 +1,47 @@
 {
-  "tag": "0.14.20",
-  "url": "https://github.com/Aethar01/onon/releases/tag/0.14.20",
+  "tag": "0.14.21",
+  "url": "https://github.com/Aethar01/onon/releases/tag/0.14.21",
   "assets": {
     "macos_amd64": {
-      "name": "onon-0.14.20-darwin-amd64.dmg",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-darwin-amd64.dmg",
-      "size": 63939295
+      "name": "onon-0.14.21-darwin-amd64.dmg",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-darwin-amd64.dmg",
+      "size": 63234735
     },
     "macos_arm64": {
-      "name": "onon-0.14.20-darwin-arm64.dmg",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-darwin-arm64.dmg",
-      "size": 61133999
+      "name": "onon-0.14.21-darwin-arm64.dmg",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-darwin-arm64.dmg",
+      "size": 61350610
     },
     "linux_appimage": {
-      "name": "onon-0.14.20-linux-x86_64.AppImage",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-linux-x86_64.AppImage",
-      "size": 48683512
+      "name": "onon-0.14.21-linux-x86_64.AppImage",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-linux-x86_64.AppImage",
+      "size": 48732664
     },
     "linux_deb": {
-      "name": "onon-0.14.20-linux-x86_64.deb",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-linux-x86_64.deb",
-      "size": 41424442
+      "name": "onon-0.14.21-linux-x86_64.deb",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-linux-x86_64.deb",
+      "size": 41482744
     },
     "linux_rpm": {
-      "name": "onon-0.14.20-linux-x86_64.rpm",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-linux-x86_64.rpm",
-      "size": 42485091
+      "name": "onon-0.14.21-linux-x86_64.rpm",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-linux-x86_64.rpm",
+      "size": 42510188
     },
     "linux_tarball": {
-      "name": "onon-0.14.20-linux-x86_64.tar.gz",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-linux-x86_64.tar.gz",
-      "size": 41036618
+      "name": "onon-0.14.21-linux-x86_64.tar.gz",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-linux-x86_64.tar.gz",
+      "size": 41089468
     },
     "windows_installer": {
-      "name": "onon-0.14.20-windows-amd64-installer.exe",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-windows-amd64-installer.exe",
-      "size": 49349772
+      "name": "onon-0.14.21-windows-amd64-installer.exe",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-windows-amd64-installer.exe",
+      "size": 49441436
     },
     "windows_zip": {
-      "name": "onon-0.14.20-windows-amd64.zip",
-      "url": "https://github.com/Aethar01/onon/releases/download/0.14.20/onon-0.14.20-windows-amd64.zip",
-      "size": 66627405
+      "name": "onon-0.14.21-windows-amd64.zip",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.14.21/onon-0.14.21-windows-amd64.zip",
+      "size": 66690379
     }
   },
-  "date": "2026-11-24"
+  "date": "2026-12-10"
 }
