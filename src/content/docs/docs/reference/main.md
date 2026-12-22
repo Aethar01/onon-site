@@ -41,9 +41,9 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>menus</code> | table | <code>{}</code> | Where onon's own menus sit, by name, such as { outline = { anchor = "left", width = "40%" } }: each takes width and height, the most of the window it takes, in logical pixels or a percentage, and anchor, as views do, or beside, for a menu opened over another, beside the row it was opened from, as keybind_keys and printers are unless set. Menus: annotation, choice, colors, help, jumps, keybind_keys, keybinds, matches, options, outline, print, printers, recent, tabs, themes. |
 | <code>min_zoom</code> | number | <code>0.5</code> | Minimum manual zoom scale. |
 | <code>mouse_text_select</code> | boolean | <code>true</code> | Enable text selection with the left mouse button. |
-| <code>mupdf_store_mb</code> | integer | <code>256</code> | MuPDF cache for fonts and decoded images in MiB; applies to newly opened documents. |
+| <code>mupdf_store_mb</code> | integer | <code>256</code> | MuPDF cache for fonts and decoded images in MiB, cut to a quarter once the view has been still for ten seconds; applies to newly opened documents. |
 | <code>native_tabs</code> | boolean | <code>false</code> | On macOS, use the system's window tabs, as other Mac apps do, with Merge All Windows and the tab bar's +, whatever the tab_bar options say; by default onon draws its own tab bar, as on other systems. Restart onon for a change to take effect. |
-| <code>open_documents</code> | string | <code>&#34;tab&#34;</code> | Where a document the system sends a running onon, such as from Finder or `open`, or one dropped on the window, opens: tab, in a new tab; window, in a new window; or replace, in place of the document shown. A window with no document takes it whichever is set. |
+| <code>open_documents</code> | string | <code>&#34;tab&#34;</code> | Where a document the system sends a running onon, such as from Finder or `open`, or one dropped on the window, opens: tab, in a new tab; window, in a new window; or replace, in place of the document shown. A window with no document takes it whichever is set. Of several documents named on the command line, the first is shown and the rest open in tabs beside it, or with window in windows of their own. |
 | <code>open_in_new_window</code> | boolean | <code>false</code> | Deprecated; use open_documents, true being "window" and false "replace". |
 | <code>outline_height_percent</code> | integer | <code>80</code> | Outline overlay height as a percentage of the window. |
 | <code>outline_initial_depth</code> | integer | <code>1</code> | Outline levels expanded when the outline opens. |
@@ -51,7 +51,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>overview_gap</code> | integer | <code>16</code> | Gap in pixels between the page overview's cells. |
 | <code>overview_max_columns</code> | integer | <code>12</code> | Most columns the page overview shows, whether fitted to the window or set with zoom_out. |
 | <code>overview_thumb_width</code> | integer | <code>220</code> | Width in pixels the page overview aims to show each page at, which sets how many columns fit. |
-| <code>page_cache_memory_mb</code> | integer | <code>512</code> | Maximum memory in MiB for cached page renders; 0 disables the limit. |
+| <code>page_cache_memory_mb</code> | integer | <code>512</code> | Maximum memory in MiB for cached page renders, cut to a quarter once the view has been still for ten seconds; 0 disables the limit. |
 | <code>page_cache_size</code> | integer | <code>0</code> | Deprecated and ignored; the cache is bounded by page_cache_memory_mb. |
 | <code>page_gap</code> | integer | <code>0</code> | Vertical gap between pages; aliases page_gap_vertical. |
 | <code>page_gap_horizontal</code> | integer | <code>0</code> | Horizontal gap between pages in a spread. |
@@ -67,6 +67,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>restore_tabs</code> | boolean | <code>true</code> | Open the tabs the window had when onon last closed with several, when it starts with no document named, each loaded when first shown. |
 | <code>scroll_off</code> | integer | <code>1</code> | Minimum number of rows kept visible above and below the selected item in UI menus, like Vim's scrolloff. |
 | <code>scroll_step</code> | integer | <code>64</code> | Keyboard and mouse scroll distance in pixels. |
+| <code>select_text_start</code> | string | <code>&#34;top&#34;</code> | Where select_text and the like put the cursor on the page: top, at the first line on screen; middle, at the line nearest the middle of the view; or pointer, at the text nearest the mouse pointer, or as top with the pointer off the page. The current search match, if it is on screen, comes before any of them. |
 | <code>sequence_timeout_ms</code> | integer | <code>700</code> | Maximum delay between keys in a binding sequence. |
 | <code>session_database</code> | boolean | <code>true</code> | Persist per-document view state, marks, and recent files. |
 | <code>shader_fps</code> | integer | <code>30</code> | Most frames a second a theme's shader that reads iTime animates at while the window has focus; each frame draws the whole window again, so fewer cost less. 0 holds shaders still. A hidden, minimised or covered window animates none. |
@@ -421,6 +422,8 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>prev_page</code> | <code>K</code>, <code>&lt;PgUp&gt;</code> |  |  |  | true |
 | <code>scroll_down</code> | <code>j</code>, <code>&lt;Down&gt;</code> |  |  |  | true |
 | <code>scroll_up</code> | <code>k</code>, <code>&lt;Up&gt;</code> |  |  |  | true |
+| <code>half_page_down</code> | <code>&lt;C-d&gt;</code> |  |  |  | true |
+| <code>half_page_up</code> | <code>&lt;C-u&gt;</code> |  |  |  | true |
 | <code>scroll_left</code> | <code>h</code>, <code>&lt;Left&gt;</code> |  |  |  | true |
 | <code>scroll_right</code> | <code>l</code>, <code>&lt;Right&gt;</code> |  |  |  | true |
 | <code>next_spread</code> |  |  |  |  | true |
@@ -438,9 +441,9 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>toggle_first_page_offset</code> | <code>co</code> |  |  |  | false |
 | <code>toggle_trim_margins</code> | <code>ct</code> |  |  |  | false |
 | <code>toggle_status_bar</code> | <code>&lt;C-n&gt;</code> |  |  |  | false |
-| <code>toggle_fullscreen</code> | <code>f</code> | <code>&lt;C-D-f&gt;</code> | <code>&lt;F11&gt;</code> | <code>&lt;F11&gt;</code> | false |
+| <code>toggle_fullscreen</code> | <code>F</code> | <code>&lt;C-D-f&gt;</code> | <code>&lt;F11&gt;</code> | <code>&lt;F11&gt;</code> | false |
 | <code>presentation</code> | <code>&lt;F5&gt;</code> |  |  |  | false |
-| <code>follow_link</code> | <code>F</code> |  |  |  | false |
+| <code>follow_link</code> | <code>f</code> |  |  |  | false |
 | <code>outline</code> | <code>o</code> |  |  |  | false |
 | <code>overview</code> | <code>O</code> |  |  |  | false |
 | <code>confirm</code> | <code>&lt;CR&gt;</code> |  |  |  | false |
@@ -454,8 +457,20 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>open_config</code> |  | <code>&lt;D-,&gt;</code> |  |  | false |
 | <code>rotate_cw</code> | <code>r</code> |  |  |  | true |
 | <code>rotate_ccw</code> | <code>R</code> |  |  |  | true |
+| <code>goto_page</code> | <code>g</code> |  |  |  | false |
 | <code>goto_page_prompt</code> | <code>&lt;C-g&gt;</code> |  |  |  | false |
 | <code>clear_search</code> |  |  |  |  | false |
+| <code>select_text</code> | <code>v</code> |  |  |  | false |
+| <code>select_lines</code> | <code>V</code> |  |  |  | false |
+| <code>select_block</code> |  |  |  |  | false |
+| <code>next_word</code> | <code>w</code> |  |  |  | true |
+| <code>prev_word</code> | <code>b</code> |  |  |  | true |
+| <code>word_end</code> | <code>e</code> |  |  |  | true |
+| <code>line_start</code> | <code>^</code> |  |  |  | false |
+| <code>line_end</code> | <code>$</code> |  |  |  | false |
+| <code>next_paragraph</code> | <code>}</code> |  |  |  | true |
+| <code>prev_paragraph</code> | <code>{</code> |  |  |  | true |
+| <code>swap_ends</code> |  |  |  |  | false |
 | <code>highlight_selection</code> | <code>H</code> |  |  |  | false |
 | <code>undo</code> | <code>u</code> | <code>&lt;D-z&gt;</code> | <code>&lt;C-z&gt;</code> | <code>&lt;C-z&gt;</code> | true |
 | <code>redo</code> | <code>U</code> | <code>&lt;D-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | true |
@@ -464,12 +479,14 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>show_completion</code> | <code>&lt;Tab&gt;</code> |  |  |  | false |
 | <code>next_completion</code> |  |  |  |  | false |
 | <code>prev_completion</code> | <code>&lt;S-Tab&gt;</code> |  |  |  | false |
-| <code>copy</code> | <code>&lt;C-c&gt;</code> | <code>&lt;D-c&gt;</code> |  |  | false |
+| <code>copy</code> | <code>y</code>, <code>&lt;C-c&gt;</code> | <code>&lt;D-c&gt;</code> |  |  | false |
 | <code>cut</code> | <code>&lt;C-x&gt;</code> | <code>&lt;D-x&gt;</code> |  |  | false |
 | <code>paste</code> | <code>&lt;C-v&gt;</code> | <code>&lt;D-v&gt;</code> |  |  | false |
 | <code>close</code> | <code>&lt;Esc&gt;</code> |  |  |  | false |
 | <code>jump_forward</code> | <code>&lt;C-i&gt;</code> | <code>&lt;D-]&gt;</code>, <code>&lt;A-Right&gt;</code> | <code>&lt;A-Right&gt;</code> | <code>&lt;A-Right&gt;</code> | true |
 | <code>jump_backward</code> | <code>&lt;C-o&gt;</code> | <code>&lt;D-[&gt;</code>, <code>&lt;A-Left&gt;</code> | <code>&lt;A-Left&gt;</code> | <code>&lt;A-Left&gt;</code> | true |
+| <code>set_mark</code> | <code>&#34;</code> |  |  |  | false |
+| <code>jump_mark</code> | <code>&#39;</code> |  |  |  | false |
 | <code>open_file_picker</code> | <code>&lt;C-S-o&gt;</code> | <code>&lt;D-o&gt;</code> |  |  | false |
 | <code>show_recent_files</code> | <code>gr</code> |  |  |  | false |
 | <code>save</code> | <code>&lt;C-s&gt;</code> | <code>&lt;D-s&gt;</code> |  |  | false |
@@ -489,7 +506,9 @@ Keys in a system's own column are bound there as well as the default keys.
 
 ### Keys
 
-A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j` or `12g`, and `'` and `"` jump to and set marks, so binding a sequence that begins with any of them is an error.
+A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j`, so binding a sequence that begins with one is an error. `goto_page` goes to the page counted, as in `12g`, and does nothing without a count. `set_mark` and `jump_mark` take the next key as the mark's letter; after `jump_mark`, `'` or its own key again goes to the place before the last jump.
+
+`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection` and `close` actions move it or act on what it selected (`close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them share the keys of actions with no use in text: while the cursor is there, a key bound to `reset_zoom` (`0`) is `line_start`, one bound to `outline` (`o`) is `swap_ends`, and one bound to `paste` (`<C-v>`) is `select_block`.
 
 Printable keys are written as the character they type with the current keyboard layout, so on a US keyboard Shift+1 is `!`. Letters are case-sensitive: `J` is Shift+j, or j with Caps Lock on. On layouts without Latin letters, letter keys are read as their QWERTY letters. Write `<` as `<lt>`.
 
@@ -2274,9 +2293,9 @@ Everything a canvas draws out of sight, below or above what shows of the body, i
 
 - `prompt = "Open"` puts a text field in the header, labelled with it, whose text is the query: typing filters a list without /, and Enter chooses the selected row, or runs `on_submit` if the view has one.
 - `canvas:input` draws a text field. The first drawn has the typing until Tab, Shift-Tab or a click moves it; Tab and Shift-Tab move through the prompt, fields, buttons and check boxes in the order they are drawn. `view:field(id)` and `view:set_field(id, text)` read and write a field's text, before the view opens too, and `view:fields()` gives them all, as an `on_submit` reading a form wants.
-- A row with `edit` is typed into in place: Enter or a click on it, or `view:edit_row(index)`, turns its secondary text into the text being typed, all of it selected, with the hint after the row's text while there is room. `on_input` and `on_submit` hear it by the row's `id`, or its value without one; Enter keeps the text, and Escape drops it, with no callback. While it is typed into, the keys edit it rather than move through the list. onon's print dialog and options menu type their values this way.
+- A row with `edit` is typed into in place: Enter or a click on it, or `view:edit_row(index)`, turns its secondary text into the text being typed, all of it selected, with the hint after the row's text while there is room. `on_input` and `on_submit` hear it by the row's `id`, or its value without one; the `confirm` action keeps the text, and `close` drops it, with no callback. While it is typed into, the keys edit it rather than move through the list. onon's print dialog and options menu type their values this way.
 - Fields and prompts edit as onon's own prompt does, with the same keys, a press placing the cursor, a drag selecting, and copy, cut and paste with the clipboard actions. Text an input method is composing shows underlined at the cursor. In a field of more than one line, Enter starts a new line, Ctrl- or Cmd-Enter submits, and the arrows, Home and End move by line.
-- A menu has the keys while it is open. A panel takes them when clicked, if it has fields, buttons, check boxes, a prompt or `on_key`, or from `view:focus()`, until Escape, a click elsewhere, or `view:blur()`; `view:focused()` says whether it has them.
+- A menu has the keys while it is open. A panel takes them when clicked, if it has fields, buttons, check boxes, a prompt or `on_key`, or from `view:focus()`, until the `close` action, a click elsewhere, or `view:blur()`; `view:focused()` says whether it has them.
 
 ### Callbacks
 
