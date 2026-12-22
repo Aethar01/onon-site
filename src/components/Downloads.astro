@@ -21,7 +21,7 @@ const platforms = [
 	{
 		os: 'macos',
 		name: 'macOS',
-		note: 'macOS 12 or later',
+		note: 'macOS 26 or later, or macOS 15 on Intel',
 		files: [
 			{ label: 'Apple silicon', asset: a.macos_arm64, kind: 'Disk image' },
 			{ label: 'Intel', asset: a.macos_amd64, kind: 'Disk image' },
@@ -40,12 +40,13 @@ const platforms = [
 	{
 		os: 'linux',
 		name: 'Linux',
-		note: 'x86-64, Ubuntu 22.04, Debian 12, Fedora 36 or newer',
+		note: 'x86-64 or ARM64, Ubuntu 22.04, Debian 12, Fedora 36 or newer',
 		files: [
 			{ label: 'AppImage', asset: a.linux_appimage, kind: 'Runs on any distribution' },
 			{ label: 'Debian, Ubuntu', asset: a.linux_deb, kind: 'Deb package' },
 			{ label: 'Fedora, openSUSE', asset: a.linux_rpm, kind: 'RPM package' },
 			{ label: 'Tarball', asset: a.linux_tarball, kind: 'Unpacks into ~/.local' },
+			{ label: 'ARM64', asset: a.linux_arm64_appimage, kind: 'AppImage, with packages in the release' },
 		],
 		command: 'yay -S onon-git',
 	},

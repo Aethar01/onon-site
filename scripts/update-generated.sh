@@ -107,6 +107,7 @@ if latest:
         "linux_deb": r"-linux-x86_64\.deb$",
         "linux_rpm": r"-linux-x86_64\.rpm$",
         "linux_tarball": r"-linux-x86_64\.tar\.gz$",
+        "linux_arm64_appimage": r"-linux-aarch64\.AppImage$",
     }
     for asset in latest["assets"]:
         for kind, pattern in kinds.items():
