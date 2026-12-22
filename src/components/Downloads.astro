@@ -21,10 +21,9 @@ const platforms = [
 	{
 		os: 'macos',
 		name: 'macOS',
-		note: 'macOS 26 or later, or macOS 15 on Intel',
+		note: 'macOS 26 or later',
 		files: [
 			{ label: 'Apple silicon', asset: a.macos_arm64, kind: 'Disk image' },
-			{ label: 'Intel', asset: a.macos_amd64, kind: 'Disk image' },
 		],
 		command: 'brew install aethar01/tap/onon',
 	},
