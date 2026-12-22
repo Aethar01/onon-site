@@ -154,7 +154,7 @@ const themeCss = Object.entries(themes)
 					</p>
 					<p class="try">
 						This page behaves as onon would. <kbd>j</kbd> and <kbd>k</kbd> scroll it, <kbd>J</kbd> goes to the
-						next page, <kbd>/</kbd> searches and <kbd>F</kbd> follows a link.
+						next page, <kbd>/</kbd> searches and <kbd>f</kbd> follows a link.
 					</p>
 					<div class="actions">
 						<a class="button primary" href="#download" data-download-cta>Download onon</a>
@@ -166,7 +166,7 @@ const themeCss = Object.entries(themes)
 					<h2>The keys</h2>
 					<p>
 						<kbd>j</kbd> and <kbd>k</kbd> scroll, <kbd>J</kbd> and <kbd>K</kbd> turn the page,
-						and <kbd>/</kbd> searches. Counts, marks and the jump list work as they do in Vim. <kbd>F</kbd> puts
+						and <kbd>/</kbd> searches. Counts, marks and the jump list work as they do in Vim. <kbd>f</kbd> puts
 						a short label on every link, and typing the label follows it. The ordinary Cmd and Ctrl shortcuts
 						work as well, for when your hand is already on the mouse.
 					</p>
@@ -653,7 +653,7 @@ onon.bind(<span class="s">"r"</span>, <span class="k">function</span>()
 			case 'N':
 				nextMatch(-n);
 				break;
-			case 'F':
+			case 'f':
 				startHints();
 				break;
 			case '+':

@@ -5,6 +5,7 @@ description: onon's options, one window per document, and forward search from La
 
 ```sh
 onon paper.pdf               # open a document
+onon paper.pdf notes.pdf     # or several, each in a tab
 onon me@host:paper.pdf       # or one on another machine
 onon --goto 20 paper.pdf     # start on page 20
 onon --config my.lua paper.pdf

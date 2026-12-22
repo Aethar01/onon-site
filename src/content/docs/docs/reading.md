@@ -28,15 +28,15 @@ The outline and the list of matches show each entry in the document behind them 
 
 ## Links
 
-<kbd>F</kbd> labels every link on screen with a short hint. Type the hint to follow the link. Clicking works too. Internal links are jumps, so <kbd>Ctrl</kbd>-<kbd>o</kbd> brings you back.
+<kbd>f</kbd> labels every link on screen with a short hint. Type the hint to follow the link. Clicking works too. Internal links are jumps, so <kbd>Ctrl</kbd>-<kbd>o</kbd> brings you back.
 
 ## Marks and history
 
-<kbd>"</kbd> followed by a letter marks the current place, and <kbd>'</kbd> followed by the same letter returns to it. Marks are kept per document, as is your place: closing a book and opening it next week puts you where you stopped. <kbd>g</kbd><kbd>r</kbd> lists recent files, each with the page you left it on.
+<kbd>"</kbd> followed by a letter marks the current place, and <kbd>'</kbd> followed by the same letter returns to it. Both keys can be changed, by binding `onon.set_mark` and `onon.jump_mark`. Marks are kept per document, as is your place: closing a book and opening it next week puts you where you stopped. <kbd>g</kbd><kbd>r</kbd> lists recent files, each with the page you left it on.
 
 ## Selecting, highlighting and notes
 
-Drag to select text. <kbd>H</kbd> highlights the selection in a colour you pick. <kbd>x</kbd> deletes the annotation under the pointer, and right-click shows what else you can do with it. <kbd>u</kbd> and <kbd>U</kbd> undo and redo. While there are unsaved edits the status bar can show `[+]`. <kbd>Ctrl</kbd>-<kbd>s</kbd> (Cmd-S on macOS) or `:w` saves them into the PDF, so other viewers see them, and `:w copy.pdf` saves a copy instead.
+Drag to select text. <kbd>y</kbd> copies the selection and <kbd>H</kbd> highlights it in a colour you pick. <kbd>x</kbd> deletes the annotation under the pointer, and right-click shows what else you can do with it. <kbd>u</kbd> and <kbd>U</kbd> undo and redo. While there are unsaved edits the status bar can show `[+]`. <kbd>Ctrl</kbd>-<kbd>s</kbd> (Cmd-S on macOS) or `:w` saves them into the PDF, so other viewers see them, and `:w copy.pdf` saves a copy instead.
 
 ## Presenting
 

@@ -10,8 +10,8 @@ onon.options.dual_page = true
 onon.options.fit_mode = "width"
 onon.theme.font = { family = "Iosevka", size = 15 }
 
-onon.bind("<C-d>", onon.next_page)
-onon.bind("<C-u>", onon.prev_page)
+onon.bind("<C-j>", onon.next_tab)
+onon.bind("<C-k>", onon.prev_tab)
 ```
 
 The [example configuration](https://github.com/Aethar01/onon/blob/main/config.example.lua) lists every option and default binding, generated from the same registry the app uses.
