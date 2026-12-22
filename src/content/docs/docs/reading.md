@@ -1,6 +1,6 @@
 ---
 title: Reading
-description: Moving through a document, searching it, following links, marking places, highlighting and presenting.
+description: Moving through a document, searching it, following links, marking places, highlighting, writing notes and presenting.
 ---
 
 ## Moving around
@@ -34,9 +34,19 @@ The outline and the list of matches show each entry in the document behind them 
 
 <kbd>"</kbd> followed by a letter marks the current place, and <kbd>'</kbd> followed by the same letter returns to it. Both keys can be changed, by binding `onon.set_mark` and `onon.jump_mark`. Marks are kept per document, as is your place: closing a book and opening it next week puts you where you stopped. <kbd>g</kbd><kbd>r</kbd> lists recent files, each with the page you left it on.
 
-## Selecting, highlighting and notes
+## Selecting text
 
-Drag to select text. <kbd>y</kbd> copies the selection and <kbd>H</kbd> highlights it in a colour you pick. <kbd>x</kbd> deletes the annotation under the pointer, and right-click shows what else you can do with it. <kbd>u</kbd> and <kbd>U</kbd> undo and redo. While there are unsaved edits the status bar can show `[+]`. <kbd>Ctrl</kbd>-<kbd>s</kbd> (Cmd-S on macOS) or `:w` saves them into the PDF, so other viewers see them, and `:w copy.pdf` saves a copy instead.
+Drag to select text, or press <kbd>v</kbd> for a cursor on the page. The keys that scroll then move the cursor, with <kbd>w</kbd>, <kbd>b</kbd> and <kbd>e</kbd> going by word, and <kbd>v</kbd> again starts selecting from it. <kbd>V</kbd> selects whole lines, and <kbd>Ctrl</kbd>-<kbd>v</kbd> a rectangle, for a column of a table. <kbd>v</kbd> after dragging goes on from what you dragged over. <kbd>y</kbd> copies the selection. <kbd>Esc</kbd> stops selecting, and again takes the cursor away.
+
+## Highlights and notes
+
+With text selected, <kbd>H</kbd> highlights it in a colour you pick, or underlines it or strikes it out, and <kbd>i</kbd> writes a note on it. <kbd>Esc</kbd> keeps the note and goes back to the page.
+
+<kbd>]</kbd> and <kbd>[</kbd> go to the next and previous annotation, and <kbd>g</kbd><kbd>a</kbd> lists them all with their notes. <kbd>i</kbd> edits the note of the one the cursor or the pointer is on, and <kbd>x</kbd> deletes it; both work in the list too. Right-click shows what else you can do with it. Resting the pointer on an annotation shows its note.
+
+<kbd>u</kbd> and <kbd>U</kbd> undo and redo. While there are unsaved edits the status bar can show `[+]`. <kbd>Ctrl</kbd>-<kbd>s</kbd> (Cmd-S on macOS) or `:w` saves them into the PDF, so other viewers see them, and `:w copy.pdf` saves a copy instead. With `onon.o.autosave = true` in your configuration, edits are saved as you make them.
+
+Annotations can be made in PDFs only.
 
 ## Presenting
 
