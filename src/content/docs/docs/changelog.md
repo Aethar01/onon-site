@@ -6,6 +6,17 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
+## 0.14.22
+
+Released 2026-12-22. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.14.22)
+
+**Update if you edit PDFs with onon.** Saving a PDF more than once while it was open could lose what the earlier save had written. Every save now keeps it.
+
+- There is no Intel Mac build any more, as Homebrew no longer builds the libraries onon needs for Intel. 0.14.21 is the last release with one.
+- The Mac app now states the macOS it needs, which is macOS 26.
+
+**Full Changelog**: https://github.com/Aethar01/onon/compare/0.14.21...0.14.22
+
 ## 0.14.21
 
 Released 2026-12-10. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.14.21)
