@@ -1,6 +1,6 @@
 ---
 title: "Reference"
-description: "Every option, command, Lua function, key and action in onon 0.14.22."
+description: "Every option, command, Lua function, key and action in onon 0.15.0."
 editUrl: false
 ---
 
@@ -18,15 +18,19 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>alt_colors_keep_images</code> | boolean | <code>true</code> | Keep raster images in their own colors in alternate-color mode. |
 | <code>anchor_position</code> | string | <code>&#34;center&#34;</code> | Where the page stays when the window is resized or the zoom fits it again: center, top, or bottom. An end of the document in view stays in view as the window is resized. Bars and docked views shown or hidden leave the page where it is instead, moving it only to keep an end of the document in view. |
 | <code>animation_frame_ms</code> | integer | <code>0</code> | Animation timestep in milliseconds; 0 follows the display's refresh rate. |
-| <code>annotation_colors</code> | table | <code>{&#34;#ffe066&#34;, &#34;#8ce99a&#34;, &#34;#74c0fc&#34;, &#34;#ffa8a8&#34;}</code> | Highlight colours offered by the highlight picker, as #RRGGBB. |
+| <code>annotation_colors</code> | table | <code>{&#34;yellow&#34;, &#34;green&#34;, &#34;blue&#34;, &#34;red&#34;}</code> | Deprecated; use annotations. The colours of its highlights, each of which becomes one. |
+| <code>annotations</code> | table | <code>{{ name = &#34;Yellow highlight&#34;, style = &#34;highlight&#34;, color = &#34;yellow&#34; }, { name = &#34;Green highlight&#34;, style = &#34;highlight&#34;, color = &#34;green&#34; }, { name = &#34;Blue highlight&#34;, style = &#34;highlight&#34;, color = &#34;blue&#34; }, { name = &#34;Red highlight&#34;, style = &#34;highlight&#34;, color = &#34;red&#34; }, { name = &#34;Underline&#34;, style = &#34;underline&#34;, color = &#34;blue&#34; }, { name = &#34;Strike out&#34;, style = &#34;strikeout&#34;, color = &#34;red&#34; }, { name = &#34;Note&#34;, style = &#34;highlight&#34;, color = &#34;yellow&#34;, note = true }}</code> | What annotate offers, in order: each has a name, which :annotate takes too, a style (highlight, underline or strikeout; highlight unless given), a color (#RRGGBB or yellow, green, blue, red, orange, purple) and note, true to open a note on what it marks. |
 | <code>anti_aliasing</code> | integer | <code>8</code> | MuPDF antialiasing level from 0 through 8. |
 | <code>auto_reload</code> | boolean | <code>true</code> | Reload the document when its file changes on disk. |
 | <code>auto_reload_delay_ms</code> | integer | <code>200</code> | Milliseconds a changed file must stay unwritten before it reloads, so a file being written reloads once. |
+| <code>autosave</code> | boolean | <code>false</code> | Save annotations and form values into the PDF as they are made, rather than on :write. A remote document is still saved only by :write. |
 | <code>autoscroll_max_speed</code> | number | <code>20000</code> | Fastest autoscroll speed in pixels per second, however far the pointer is from the anchor; 0 or less removes the limit. |
 | <code>autoscroll_speed_factor</code> | number | <code>1</code> | Multiplier for autoscroll speed at every pointer distance from the anchor, up to autoscroll_max_speed; clamped to at least 0.01. |
+| <code>check_updates</code> | boolean | <code>true</code> | Check GitHub for a newer release as onon starts, at most once a day, and say so if there is one. With this off, onon only checks when asked to, as by :check-updates and :install-update. |
 | <code>completion_max_items</code> | integer | <code>10</code> | Maximum command-completion rows. |
 | <code>copy_on_select</code> | boolean | <code>true</code> | Copy selected text to the clipboard when the mouse selection is released. |
 | <code>dual_page</code> | boolean | <code>false</code> | Start in dual-page mode. |
+| <code>editor</code> | string | <code>&#34;&#34;</code> | Command that edit_in_editor opens the text being typed with, and open_config the config, such as `code --wait {file}`, {file} being the file to edit, at the end if not given. An editor that runs in a terminal needs the terminal's own command, such as `ghostty -e nvim {file}`, or on macOS `open -na Ghostty --args -e /opt/homebrew/bin/nvim {file}`. Empty for the system's text editor. |
 | <code>first_page_offset</code> | boolean | <code>true</code> | Treat the first page as a standalone cover in dual-page mode. |
 | <code>fit_mode</code> | string | <code>&#34;page&#34;</code> | Initial fit mode: page, width, height, or manual. |
 | <code>hint_chars</code> | string | <code>&#34;asdfghjkl&#34;</code> | Characters used for link hint labels, in order of preference. |
@@ -34,16 +38,17 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>invert_scroll</code> | table | <code>{ mouse = false, trackpad = false }</code> | Invert horizontal and vertical wheel scrolling for selected inputs; true or false sets both, and a table updates only the mouse and trackpad fields it names. |
 | <code>jump_list_max</code> | integer | <code>100</code> | Maximum places a jump list keeps, the oldest dropped first; 0 keeps them all. |
 | <code>link_preview</code> | boolean | <code>true</code> | Preview the destination of an internal link after hovering it briefly. |
-| <code>link_preview_delay_ms</code> | integer | <code>400</code> | Milliseconds to hover an internal link before its preview appears. |
+| <code>link_preview_delay_ms</code> | integer | <code>400</code> | Milliseconds to hover an internal link, or an annotation with a note, before its preview appears. |
 | <code>link_schemes</code> | table | <code>{&#34;http&#34;, &#34;https&#34;, &#34;mailto&#34;}</code> | URI schemes that document links may open externally; other links only show their target. |
 | <code>loading_indicator</code> | boolean | <code>true</code> | Animate a loading indicator on pages still rendering for the first time. |
 | <code>max_zoom</code> | number | <code>8</code> | Maximum manual zoom scale. |
-| <code>menus</code> | table | <code>{}</code> | Where onon's own menus sit, by name, such as { outline = { anchor = "left", width = "40%" } }: each takes width and height, the most of the window it takes, in logical pixels or a percentage, and anchor, as views do, or beside, for a menu opened over another, beside the row it was opened from, as keybind_keys and printers are unless set. Menus: annotation, choice, colors, help, jumps, keybind_keys, keybinds, matches, options, outline, print, printers, recent, tabs, themes. |
+| <code>menus</code> | table | <code>{}</code> | Where onon's own menus sit, by name, such as { outline = { anchor = "left", width = "40%" } }: each takes width and height, the most of the window it takes, in logical pixels or a percentage, and anchor, as views do, or beside, for a menu opened over another, beside the row it was opened from, as keybind_keys and printers are unless set. Menus: annotation, annotations, choice, colors, help, jumps, keybind_keys, keybinds, matches, options, outline, print, printers, recent, tabs, themes. |
 | <code>min_zoom</code> | number | <code>0.5</code> | Minimum manual zoom scale. |
 | <code>mouse_text_select</code> | boolean | <code>true</code> | Enable text selection with the left mouse button. |
-| <code>mupdf_store_mb</code> | integer | <code>256</code> | MuPDF cache for fonts and decoded images in MiB; applies to newly opened documents. |
+| <code>mupdf_store_mb</code> | integer | <code>256</code> | MuPDF cache for fonts and decoded images in MiB, cut to a quarter once the view has been still for ten seconds; applies to newly opened documents. |
 | <code>native_tabs</code> | boolean | <code>false</code> | On macOS, use the system's window tabs, as other Mac apps do, with Merge All Windows and the tab bar's +, whatever the tab_bar options say; by default onon draws its own tab bar, as on other systems. Restart onon for a change to take effect. |
-| <code>open_documents</code> | string | <code>&#34;tab&#34;</code> | Where a document the system sends a running onon, such as from Finder or `open`, or one dropped on the window, opens: tab, in a new tab; window, in a new window; or replace, in place of the document shown. A window with no document takes it whichever is set. |
+| <code>note_preview</code> | boolean | <code>true</code> | Show an annotation's note after hovering it briefly, and on going to it. |
+| <code>open_documents</code> | string | <code>&#34;tab&#34;</code> | Where a document the system sends a running onon, such as from Finder or `open`, or one dropped on the window, opens: tab, in a new tab; window, in a new window; or replace, in place of the document shown. A window with no document takes it whichever is set. Of several documents named on the command line, the first is shown and the rest open in tabs beside it, or with window in windows of their own. |
 | <code>open_in_new_window</code> | boolean | <code>false</code> | Deprecated; use open_documents, true being "window" and false "replace". |
 | <code>outline_height_percent</code> | integer | <code>80</code> | Outline overlay height as a percentage of the window. |
 | <code>outline_initial_depth</code> | integer | <code>1</code> | Outline levels expanded when the outline opens. |
@@ -51,14 +56,14 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>overview_gap</code> | integer | <code>16</code> | Gap in pixels between the page overview's cells. |
 | <code>overview_max_columns</code> | integer | <code>12</code> | Most columns the page overview shows, whether fitted to the window or set with zoom_out. |
 | <code>overview_thumb_width</code> | integer | <code>220</code> | Width in pixels the page overview aims to show each page at, which sets how many columns fit. |
-| <code>page_cache_memory_mb</code> | integer | <code>512</code> | Maximum memory in MiB for cached page renders; 0 disables the limit. |
+| <code>page_cache_memory_mb</code> | integer | <code>256</code> | Maximum memory in MiB for cached page renders, cut to a quarter once the view has been still for ten seconds; 0 disables the limit. |
 | <code>page_cache_size</code> | integer | <code>0</code> | Deprecated and ignored; the cache is bounded by page_cache_memory_mb. |
 | <code>page_gap</code> | integer | <code>0</code> | Vertical gap between pages; aliases page_gap_vertical. |
 | <code>page_gap_horizontal</code> | integer | <code>0</code> | Horizontal gap between pages in a spread. |
 | <code>page_gap_vertical</code> | integer | <code>0</code> | Vertical gap between page rows. |
 | <code>pinch_sensitivity</code> | number | <code>1</code> | Trackpad pinch zoom sensitivity; 1 preserves the gesture scale. |
 | <code>prompt_history_max</code> | integer | <code>100</code> | Maximum entries kept in each of the command and search prompt histories; 0 keeps none. |
-| <code>prompts</code> | table | <code>{}</code> | Where prompts sit, by name, such as { command = { anchor = "center", width = "50%" } }: each is "bar", in the status bar as by default, or a box of its own with an anchor, as views take, centred if not given, and a width in logical pixels or a percentage, half the window if not given. Prompts: command, go_to, password, prompt, search. |
+| <code>prompts</code> | table | <code>{}</code> | Where prompts sit, by name, such as { command = { anchor = "center", width = "50%" } }: each is "bar", in the status bar as by default, or a box of its own with an anchor, as views take, centred if not given, and a width in logical pixels or a percentage, half the window if not given. note and field, a form's, sit where prompt does unless given, and in a box they take more than one line. Prompts: command, field, go_to, note, password, prompt, search. |
 | <code>recent_files_max</code> | integer | <code>20</code> | Maximum recent files retained and displayed. |
 | <code>render_mode</code> | string | <code>&#34;continuous&#34;</code> | Initial render mode: continuous or single. |
 | <code>render_oversample</code> | number | <code>1</code> | Render scale multiplier; values above 1 supersample. |
@@ -67,6 +72,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>restore_tabs</code> | boolean | <code>true</code> | Open the tabs the window had when onon last closed with several, when it starts with no document named, each loaded when first shown. |
 | <code>scroll_off</code> | integer | <code>1</code> | Minimum number of rows kept visible above and below the selected item in UI menus, like Vim's scrolloff. |
 | <code>scroll_step</code> | integer | <code>64</code> | Keyboard and mouse scroll distance in pixels. |
+| <code>select_text_start</code> | string | <code>&#34;top&#34;</code> | Where select_text and the like put the cursor on the page: top, at the first line on screen; middle, at the line nearest the middle of the view; or pointer, at the text nearest the mouse pointer, or as top with the pointer off the page. The current search match, if it is on screen, comes before any of them. |
 | <code>sequence_timeout_ms</code> | integer | <code>700</code> | Maximum delay between keys in a binding sequence. |
 | <code>session_database</code> | boolean | <code>true</code> | Persist per-document view state, marks, and recent files. |
 | <code>shader_fps</code> | integer | <code>30</code> | Most frames a second a theme's shader that reads iTime animates at while the window has focus; each frame draws the whole window again, so fewer cost less. 0 holds shaders still. A hidden, minimised or covered window animates none. |
@@ -154,7 +160,7 @@ Colours are `"#RRGGBB"` or `{ r, g, b }`. The `alt` table holds the colours used
 | <code>tab_bar_style</code> | string | <code>&#34;bar&#34;</code> | Tab bar layout: bar, along the window's edge, or pill, tabs floating over the page as pills. |
 | <code>motion.scale</code> | number | <code>1</code> | Speed of every animation: 1 as given, 2 twice as slow, 0 for no motion at all. |
 | <code>motion.force_reduced</code> | boolean | <code>false</code> | Use reduced motion whether or not the OS asks for less motion. |
-| <code>motion.panel</code> | motion | <code>&#34;fade 120ms ease-out&#34;</code> | Menus, panels and completion opening and closing. A slide comes in from the side the view is anchored to. A view given another size glides to it in the time it takes to open. |
+| <code>motion.panel</code> | motion | <code>&#34;fade 120ms ease-out&#34;</code> | Menus, panels, completion and a prompt's box opening and closing. A slide comes in from the side the view is anchored to. A view given another size glides to it in the time it takes to open. |
 | <code>motion.rows</code> | motion | <code>&#34;none&#34;</code> | A list's rows as its view opens and closes, one after another with stagger. |
 | <code>motion.selection</code> | motion | <code>&#34;glide 80ms ease-out&#34;</code> | The selected row's highlight moving to another row: glide moves it there, other tracks bring the new one in and take the old one out. keys, set by name, is its move when the pointer did not make it, as change unless set; press, its tracks as Enter or the pointer holds it down, and the row is then chosen as they are let go. |
 | <code>motion.overview_selection</code> | motion | <code>&#34;glide 80ms ease-out&#34;</code> | The outline round the overview's selected page moving to another, as selection does, keys too. |
@@ -309,6 +315,9 @@ Every element starts from `shape = "rect", radius = 0, fill = "none", border = {
 | <code>tab_hover</code> | A tab under the pointer, other than the tab shown, fading in and out as motion's hover says. Starts from <code>tab</code>. | shape, radius, fill, border, shadow, opacity, shader, draw, text, secondary, bold, padding | <code>fill = &#34;foreground/6&#34;, secondary = &#34;accent&#34;, padding = { 4, 14 }</code> |
 | <code>loader</code> | The drops bouncing on a page still rendering; its box is the page. | fill, opacity, draw | <code>fill = &#34;muted&#34;</code> |
 | <code>autoscroll_marker</code> | The marker where autoscroll started: its fill, its outline as its border, and its width. | fill, border, opacity, width, draw | <code>fill = &#34;#fafafad7&#34;, border = { width = 1.2, color = &#34;#282828e6&#34; }, width = 32</code> |
+| <code>note_mark</code> | The mark where a page has a note, and, smaller, at the end of text marked with one. Its width, which is its height too, is in points of the page, so it grows with the page. | shape, radius, fill, border, shadow, opacity, shader, draw, width | <code>shape = &#34;M10%,0 H64% L90%,26% V100% H10% Z M27%,42% V52% H73% V42% Z M27%,64% V74% H60% V64% Z&#34;, fill = &#34;accent&#34;, width = 10</code> |
+| <code>page_cursor</code> | The cursor on the page, over the character it is on, which shows through it. | shape, radius, fill, border, shadow, opacity, shader, draw | <code>fill = &#34;accent/63&#34;</code> |
+| <code>page_selection</code> | Selected text on the page, its lines joined into one shape. Its fill is multiplied into light pages and added to dark ones, so the text stays sharp. Its corners share one radius, its border goes all round, and its left and top padding set both sides of it off the text. Text at a slant takes the fill alone. | radius, fill, border, opacity, shader, padding | <code>fill = &#34;selection&#34;</code> |
 | <code>page</code> | Each page of the document, its fill showing until the page renders. Pages turned other than by quarter turns are drawn plain. | shape, radius, fill, border, shadow | <code>fill = &#34;page&#34;, shadow = &#34;0 2 1 0 shadow&#34;</code> |
 
 #### Shapes
@@ -362,7 +371,7 @@ onon.theme.elements.panel = { shader = "frost.glsl", fill = "panel/40" }
 | <code>iScale</code> | float | Pixels to the logical pixel, for sizes that keep to the display's density. |
 | <code>iRadius</code> | vec4 | The box's corner radii in pixels, clockwise from the top left. |
 | <code>iAlt</code> | float | 1 when alternate colours are on, otherwise 0. |
-| <code>iShape(coord)</code> | float | How far coord is from the edge of the element's shape in pixels, negative inside it, for a rect or pill. |
+| <code>iShape(coord)</code> | float | How far coord is from the edge of the element's shape in pixels, negative inside it, for a rect or pill. For page_selection it is from the edge of the joined lines, up to 24 logical pixels in. |
 
 The alpha the shader gives is how much of it shows, and the element's `opacity` applies to it. Shaders are experimental, and run only with `onon.options.shaders = true`, read when onon starts; until then, choosing a theme with shaders with `:theme` says they are off. They run on SDL's GPU renderer, which `renderer = "auto"` uses where it can start once shaders are on; other renderers draw the element without its shader, so give it a `fill` that stands on its own. A theme can read `onon.options.shaders` to style itself for either, as a translucent fill over its shader with them on and a solid one without:
 
@@ -396,6 +405,8 @@ The canvas's coordinates are logical pixels from the box's top left, and may rea
 
 Colours are written as in the elements table, and the element's `opacity` applies to them. Panels and the link preview draw their border over their contents, which they do only when the function called `canvas:default()`. If the function fails, the element is drawn as it would be without it, the error is reported once, and the function is not called again until the configuration changes.
 
+onon keeps what the function drew and draws that again, rather than run it on every frame, while the box, the element and `alt` are the same and no other Lua has run. So it can build paths and colours freely, and costs nothing while nothing changes. One that reads `state.time`, calls a function of `onon`, `os` or `io` or `math.random`, or draws a page, an image or a value moving with `canvas:animate` runs on every frame, so for drawing that stays still, read options such as `onon.options.shaders` outside the function.
+
 ```lua
 onon.theme.elements.row_selected.draw = function(canvas, box, state)
   canvas:default()
@@ -421,6 +432,8 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>prev_page</code> | <code>K</code>, <code>&lt;PgUp&gt;</code> |  |  |  | true |
 | <code>scroll_down</code> | <code>j</code>, <code>&lt;Down&gt;</code> |  |  |  | true |
 | <code>scroll_up</code> | <code>k</code>, <code>&lt;Up&gt;</code> |  |  |  | true |
+| <code>half_page_down</code> | <code>&lt;C-d&gt;</code> |  |  |  | true |
+| <code>half_page_up</code> | <code>&lt;C-u&gt;</code> |  |  |  | true |
 | <code>scroll_left</code> | <code>h</code>, <code>&lt;Left&gt;</code> |  |  |  | true |
 | <code>scroll_right</code> | <code>l</code>, <code>&lt;Right&gt;</code> |  |  |  | true |
 | <code>next_spread</code> |  |  |  |  | true |
@@ -438,12 +451,15 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>toggle_first_page_offset</code> | <code>co</code> |  |  |  | false |
 | <code>toggle_trim_margins</code> | <code>ct</code> |  |  |  | false |
 | <code>toggle_status_bar</code> | <code>&lt;C-n&gt;</code> |  |  |  | false |
-| <code>toggle_fullscreen</code> | <code>f</code> | <code>&lt;C-D-f&gt;</code> | <code>&lt;F11&gt;</code> | <code>&lt;F11&gt;</code> | false |
+| <code>toggle_fullscreen</code> | <code>F</code> | <code>&lt;C-D-f&gt;</code> | <code>&lt;F11&gt;</code> | <code>&lt;F11&gt;</code> | false |
 | <code>presentation</code> | <code>&lt;F5&gt;</code> |  |  |  | false |
-| <code>follow_link</code> | <code>F</code> |  |  |  | false |
+| <code>follow_link</code> | <code>f</code> |  |  |  | false |
 | <code>outline</code> | <code>o</code> |  |  |  | false |
 | <code>overview</code> | <code>O</code> |  |  |  | false |
 | <code>confirm</code> | <code>&lt;CR&gt;</code> |  |  |  | false |
+| <code>new_line</code> | <code>&lt;S-CR&gt;</code> |  |  |  | false |
+| <code>expand_prompt</code> |  |  |  |  | false |
+| <code>edit_in_editor</code> | <code>&lt;C-g&gt;</code> (insert) |  |  |  | false |
 | <code>zoom_in</code> | <code>+</code>, <code>=</code> | <code>&lt;D-=&gt;</code>, <code>&lt;D-S-=&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | true |
 | <code>zoom_out</code> | <code>-</code> | <code>&lt;D--&gt;</code> | <code>&lt;C--&gt;</code>, <code>&lt;C-kMinus&gt;</code> | <code>&lt;C--&gt;</code>, <code>&lt;C-kMinus&gt;</code> | true |
 | <code>reset_zoom</code> | <code>0</code> | <code>&lt;D-0&gt;</code> | <code>&lt;C-0&gt;</code> | <code>&lt;C-0&gt;</code> | false |
@@ -452,11 +468,29 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>fit_height</code> | <code>S</code> |  |  |  | false |
 | <code>reload_config</code> | <code>&lt;C-S-r&gt;</code> | <code>&lt;D-S-r&gt;</code> |  |  | false |
 | <code>open_config</code> |  | <code>&lt;D-,&gt;</code> |  |  | false |
+| <code>install_update</code> | <code>gu</code> |  |  |  | false |
 | <code>rotate_cw</code> | <code>r</code> |  |  |  | true |
 | <code>rotate_ccw</code> | <code>R</code> |  |  |  | true |
+| <code>goto_page</code> | <code>g</code> |  |  |  | false |
 | <code>goto_page_prompt</code> | <code>&lt;C-g&gt;</code> |  |  |  | false |
 | <code>clear_search</code> |  |  |  |  | false |
+| <code>select_text</code> | <code>v</code> |  |  |  | false |
+| <code>select_lines</code> | <code>V</code> |  |  |  | false |
+| <code>select_block</code> | <code>&lt;C-v&gt;</code> (visual) |  |  |  | false |
+| <code>next_word</code> | <code>w</code> |  |  |  | true |
+| <code>prev_word</code> | <code>b</code> |  |  |  | true |
+| <code>word_end</code> | <code>e</code> |  |  |  | true |
+| <code>line_start</code> | <code>^</code>, <code>0</code> (visual) |  |  |  | false |
+| <code>line_end</code> | <code>$</code> |  |  |  | false |
+| <code>next_paragraph</code> | <code>}</code> |  |  |  | true |
+| <code>prev_paragraph</code> | <code>{</code> |  |  |  | true |
+| <code>swap_ends</code> | <code>o</code> (visual) |  |  |  | false |
 | <code>highlight_selection</code> | <code>H</code> |  |  |  | false |
+| <code>annotate</code> | <code>i</code> |  |  |  | false |
+| <code>add_note</code> | <code>gn</code> |  |  |  | false |
+| <code>annotations</code> | <code>ga</code> |  |  |  | false |
+| <code>next_annotation</code> | <code>]</code> |  |  |  | true |
+| <code>prev_annotation</code> | <code>[</code> |  |  |  | true |
 | <code>undo</code> | <code>u</code> | <code>&lt;D-z&gt;</code> | <code>&lt;C-z&gt;</code> | <code>&lt;C-z&gt;</code> | true |
 | <code>redo</code> | <code>U</code> | <code>&lt;D-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | true |
 | <code>delete_annotation</code> | <code>x</code> |  |  |  | false |
@@ -464,12 +498,14 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>show_completion</code> | <code>&lt;Tab&gt;</code> |  |  |  | false |
 | <code>next_completion</code> |  |  |  |  | false |
 | <code>prev_completion</code> | <code>&lt;S-Tab&gt;</code> |  |  |  | false |
-| <code>copy</code> | <code>&lt;C-c&gt;</code> | <code>&lt;D-c&gt;</code> |  |  | false |
+| <code>copy</code> | <code>y</code>, <code>&lt;C-c&gt;</code> | <code>&lt;D-c&gt;</code> |  |  | false |
 | <code>cut</code> | <code>&lt;C-x&gt;</code> | <code>&lt;D-x&gt;</code> |  |  | false |
 | <code>paste</code> | <code>&lt;C-v&gt;</code> | <code>&lt;D-v&gt;</code> |  |  | false |
 | <code>close</code> | <code>&lt;Esc&gt;</code> |  |  |  | false |
 | <code>jump_forward</code> | <code>&lt;C-i&gt;</code> | <code>&lt;D-]&gt;</code>, <code>&lt;A-Right&gt;</code> | <code>&lt;A-Right&gt;</code> | <code>&lt;A-Right&gt;</code> | true |
 | <code>jump_backward</code> | <code>&lt;C-o&gt;</code> | <code>&lt;D-[&gt;</code>, <code>&lt;A-Left&gt;</code> | <code>&lt;A-Left&gt;</code> | <code>&lt;A-Left&gt;</code> | true |
+| <code>set_mark</code> | <code>&#34;</code> |  |  |  | false |
+| <code>jump_mark</code> | <code>&#39;</code> |  |  |  | false |
 | <code>open_file_picker</code> | <code>&lt;C-S-o&gt;</code> | <code>&lt;D-o&gt;</code> |  |  | false |
 | <code>show_recent_files</code> | <code>gr</code> |  |  |  | false |
 | <code>save</code> | <code>&lt;C-s&gt;</code> | <code>&lt;D-s&gt;</code> |  |  | false |
@@ -489,7 +525,9 @@ Keys in a system's own column are bound there as well as the default keys.
 
 ### Keys
 
-A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j` or `12g`, and `'` and `"` jump to and set marks, so binding a sequence that begins with any of them is an error.
+A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j`, so binding a sequence that begins with one is an error. `goto_page` goes to the page counted, as in `12g`, and does nothing without a count. `set_mark` and `jump_mark` take the next key as the mark's letter; after `jump_mark`, `'` or its own key again goes to the place before the last jump.
+
+`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection`, `annotate` and `close` actions move it or act on what it selected (marking the text goes back to the cursor, and `close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them have default keys that do something else without the cursor, [bound for visual mode](#modes): `0` is `line_start`, `o` is `swap_ends` and `<C-v>` is `select_block`. `annotate` lists the entries of the `annotations` option to mark the selection as one, `add_note` marks it with a note, as `:annotate note` does, and `highlight_selection` highlights it at once in the last colour used, as `:annotate highlight` does; bind a Lua callback that runs `onon.command("annotate underline")` or the like for a key of its own. With nothing selected, `annotate`, `highlight_selection` and `delete_annotation` change or delete the annotation the cursor is on, and `add_note` opens its note, or puts a new one beside the line where there is none, or without the cursor at the pointer; `next_annotation` and `prev_annotation` take the cursor to the next and previous, showing its note; without the cursor they act on the one under the pointer, and scroll to it.
 
 Printable keys are written as the character they type with the current keyboard layout, so on a US keyboard Shift+1 is `!`. Letters are case-sensitive: `J` is Shift+j, or j with Caps Lock on. On layouts without Latin letters, letter keys are read as their QWERTY letters. Write `<` as `<lt>`.
 
@@ -512,6 +550,16 @@ Other keys are written by name in angle brackets. Names are case-insensitive.
 | `<F1>` to `<F24>` | Function keys. |
 | `<k0>` to `<k9>` | Keypad digits. |
 | `<kPlus>`, `<kMinus>`, `<kMultiply>`, `<kDivide>`, `<kPoint>` | Keypad operators. |
+
+### Modes
+
+As in Vim, a binding can be for a mode: `onon.bind("o", onon.swap_ends, { mode = "v" })` has `o` go to the other end of the selection in visual mode, and leaves it for the outline elsewhere. `mode` is a mode's name or its first letter, or a list of them, as `{ "n", "v" }`. A binding made without one is for every mode, and one for the mode the keys are in is used in place of it. `onon.unbind("o", { mode = "v" })` takes only that one away. `:keybinds` shows the mode after the key, as `o (visual)`, and `onon.mode()` gives the current one.
+
+| Mode | Letter | While |
+|---|---|---|
+| `visual` | `v` | `select_text`'s cursor is on the page, selecting or not, and no prompt or menu is over it. |
+| `insert` | `i` | Text is typed: in any prompt, the command line and search included, a field of a view, or the search of a list. A binding for it takes one key that types nothing, such as `<C-g>` or `<F2>`. |
+| `normal` | `n` | Neither of the others, menus included. |
 
 ### Modifiers
 
@@ -546,9 +594,11 @@ A bound button event replaces that button's built-in behaviour, such as text sel
 
 ### Editing a prompt
 
-While a prompt is open, these keys edit its text before any binding of theirs runs. On every system, Left and Right move a character and with Ctrl a word, Home and End go to the ends, Shift with any of them selects, Backspace and Delete delete a character and with Ctrl a word, `<C-w>` deletes the word before the cursor, and `<C-v>` pastes. Up and Down step through the prompt's history. `<C-a>` on Windows and Linux, and `<D-a>` on macOS, selects all of it.
+While a prompt is open, these keys edit its text before any binding of theirs runs, but one for [insert mode](#modes). On every system, Left and Right move a character and with Ctrl a word, Home and End go to the ends of the line and with Ctrl of the text, Shift with any of them selects, Backspace and Delete delete a character and with Ctrl a word, `<C-w>` deletes the word before the cursor, and `<C-v>` pastes. Up and Down step through the prompt's history, or in a prompt of more than one line move by line. `<C-a>` on Windows and Linux, and `<D-a>` on macOS, selects all of it.
 
-On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Backspace or Delete works by word, Cmd with Left or Right goes to the ends and Cmd-Backspace deletes to the start, and `<C-a>`, `<C-e>`, `<C-b>`, `<C-f>`, `<C-h>`, `<C-d>` and `<C-k>` work as in Emacs.
+Other keys run their bindings. `confirm` (`<CR>`) finishes the text and `close` (`<Esc>`) drops it. In a note, or a form's field that takes more than one line, `new_line` (`<S-CR>`) starts a new one, which takes the prompt out of the status bar into a box; `expand_prompt` does that on its own, and puts it back. `edit_in_editor` opens the text in the editor the `editor` option names, and takes back what is saved there each time it is saved; its key, `<C-g>`, is [bound for insert mode](#modes), and such bindings come before the editing keys above too. `new_line` and `edit_in_editor` work in the fields of plugins' views too, and `onon.prompt` asks a question of its own in a prompt.
+
+On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Backspace or Delete works by word, Cmd with Left or Right goes to the ends of the line, and with Up or Down of the text, Cmd-Backspace deletes to the start of the line, and `<C-a>`, `<C-e>`, `<C-b>`, `<C-f>`, `<C-h>`, `<C-d>` and `<C-k>` work as in Emacs.
 
 
 ## Commands
@@ -556,8 +606,10 @@ On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Back
 | Command | Description |
 |---|---|
 | <code>:jumps</code> | List the places of the jump list, to go to one |
+| <code>:annotate [NAME&#124;highlight&#124;underline&#124;strikeout&#124;note] [COLOR]</code> | Mark the selection, or change the annotation there, as one of the annotations option's or in a style and colour; alone, list them |
 | <code>:back</code> | Jump back to the previous position, in this document or the one before it |
-| <code>:check-updates</code> | Check GitHub for a newer release and say how to upgrade |
+| <code>:check-updates</code> | Check GitHub for a newer release, and offer to update to it or say how to |
+| <code>:install-update</code> | Install the latest release and restart into it, where onon was downloaded for macOS or installed by its Windows installer |
 | <code>:colors normal&#124;alt</code> | Set color mode |
 | <code>:config</code> | Open the config file in a text editor, creating it if there is none |
 | <code>:copy</code> | Copy the selection |
@@ -567,7 +619,7 @@ On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Back
 | <code>:forward</code> | Jump forward again after :back |
 | <code>:fullscreen [on&#124;off]</code> | Toggle or set fullscreen |
 | <code>:help</code> | Show commands, key bindings, search modifiers and options |
-| <code>:highlight</code> | Highlight the selection in the last colour used |
+| <code>:highlight [COLOR]</code> | Highlight the selection, in the last colour used unless given; the same as :annotate highlight |
 | <code>:hints</code> | Label links on screen to follow one by typing its hint |
 | <code>:keybinds</code> | Toggle the keybinds menu |
 | <code>:options</code> | Toggle the options menu |
@@ -625,7 +677,7 @@ Every function is listed below, then described under the group it belongs to. Lu
 
 | Function | Summary |
 |---|---|
-| [<code>onon.bind(key, action)</code>](#ononbind) | binds a key sequence to an action or Lua callback. |
+| [<code>onon.bind(key, action[, opts])</code>](#ononbind) | binds a key sequence to an action or Lua callback. |
 | [<code>onon.bind_mouse(event, action)</code>](#ononbind_mouse) | binds a mouse event to an action or Lua callback. |
 | [<code>onon.cache.clear()</code>](#ononcacheclear) | drops all rendered tiles and thumbnails. |
 | [<code>onon.cache.entries()</code>](#ononcacheentries) | returns the number of cached page tiles and thumbnails. |
@@ -654,6 +706,7 @@ Every function is listed below, then described under the group it belongs to. Lu
 | [<code>onon.pick_directory(callback)</code>](#ononpick_directory) | opens the native directory picker and invokes a callback with its result. |
 | [<code>onon.pick_file(callback)</code>](#ononpick_file) | opens the native document picker, filtered to the formats this build can open, and invokes a callback with its result. |
 | [<code>onon.plugin.register(id[, spec])</code>](#ononpluginregister) | registers and returns a lazily loaded plugin module. |
+| [<code>onon.prompt(spec, callback)</code>](#ononprompt) | asks a question in onon's prompt, as notes and form fields are typed in: the status bar, or a box where the `prompts` option places `prompt`. |
 | [<code>onon.recent_files([limit])</code>](#ononrecent_files) | returns recent document paths. |
 | [<code>onon.register_scheme(name, resolve)</code>](#ononregister_scheme) | makes name: a scheme that :open, onon.open and the command line accept, resolved by a function to the URL or path to open. |
 | [<code>onon.render_mode([mode])</code>](#ononrender_mode) | reads or changes the render mode. Valid modes are continuous and single. |
@@ -669,7 +722,7 @@ Every function is listed below, then described under the group it belongs to. Lu
 | [<code>onon.tabs.open([path])</code>](#onontabsopen) | opens a document in a new tab after the one shown, or shows the tab that already has it open. |
 | [<code>onon.tabs.select(index)</code>](#onontabsselect) | shows the tab at index. |
 | [<code>onon.ui.create(spec)</code>](#ononuicreate) | creates a view: a menu or panel of rows, or a body a plugin draws, with text fields, buttons and check boxes, placed in the window, pinned to a point or page, or docked. |
-| [<code>onon.unbind(key)</code>](#ononunbind) | removes a key binding. |
+| [<code>onon.unbind(key[, opts])</code>](#ononunbind) | removes a key binding. |
 | [<code>onon.unbind_mouse(event)</code>](#ononunbind_mouse) | removes a mouse binding. |
 | [<code>onon.version()</code>](#ononversion) | returns onon's version. |
 | [<code>onon.zoom([scale])</code>](#ononzoom) | reads or changes the zoom and clamps values to the configured range. |
@@ -1171,7 +1224,7 @@ Raises an error when there is no tab at index.
 
 #### <code>onon.bind</code>
 
-<code>onon.bind(key, action)</code> binds a key sequence to an action or Lua callback.
+<code>onon.bind(key, action[, opts])</code> binds a key sequence to an action or Lua callback.
 
 **Parameters**
 
@@ -1179,29 +1232,36 @@ Raises an error when there is no tab at index.
     sequence, such as `j`, `<PgDn>`, `<C-p>`, or `gg`. See
     [Key and mouse names](#key-and-mouse-names).
   - action: A bindable action such as onon.next_page, or a Lua callback.
+  - opts: Optional table. `mode` is the mode the binding is for, `"n"`, `"v"`
+    or `"i"` as in Vim, or a list of them; see [Modes](#modes). Left out, it
+    is for every mode.
 
 **Returns**
 
-Nothing. A later binding replaces an earlier binding for the same key.
+Nothing. A later binding replaces an earlier binding for the same key and
+mode.
 
 **Errors**
 
-Raises an error when the key or action is invalid.
+Raises an error when the key, action or mode is invalid.
 
 **Example**
 
 	onon.bind("<C-p>", function()
 	  onon.page(1)
 	end)
+	onon.bind("<C-e>", onon.edit_in_editor, { mode = "i" })
 
 
 #### <code>onon.unbind</code>
 
-<code>onon.unbind(key)</code> removes a key binding.
+<code>onon.unbind(key[, opts])</code> removes a key binding.
 
 **Parameters**
 
   - key: The key or key sequence to remove.
+  - opts: Optional table. `mode` is the mode of the binding to remove, or a
+    list, as in `onon.bind`; without it, the one for every mode is.
 
 **Returns**
 
@@ -1209,11 +1269,12 @@ Nothing. Removing an unbound key is harmless.
 
 **Errors**
 
-Raises an error when the key is invalid.
+Raises an error when the key or mode is invalid.
 
 **Example**
 
 	onon.unbind("<C-p>")
+	onon.unbind("<C-g>", { mode = "i" })
 
 
 #### <code>onon.bind_mouse</code>
@@ -1287,7 +1348,9 @@ Raises an error when the command is invalid or cannot be executed.
 
 **Returns**
 
-The current input mode: normal, command, goto, or search; nil without a viewer host.
+The current input mode: normal; visual, with `select_text`'s cursor on the
+page; command, goto or search, in those prompts; or insert, where any other
+text is typed. nil without a viewer host.
 
 **Example**
 
@@ -1351,6 +1414,40 @@ The current message as a string.
 
 	onon.message("ready")
 	local current = onon.message()
+
+
+#### <code>onon.prompt</code>
+
+<code>onon.prompt(spec, callback)</code> asks a question in onon's prompt, as notes and form fields are
+typed in: the status bar, or a box where the `prompts` option places
+`prompt`.
+
+**Parameters**
+
+  - spec: A table of `label`, what is asked for, which is required; `text`,
+    what is there to start with; `lines`, true to take more than one line,
+    with `new_line` or an editor, as in a note; and `secret`, true to hide
+    what is typed.
+  - callback: Receives the text typed, exactly as typed, once `confirm`
+    (Enter) is pressed, or nil if the prompt is closed instead.
+
+**Returns**
+
+Nothing. A prompt already open is closed for it, but menus stay open under
+it, and it may be asked from either callback to ask one thing after another.
+
+**Errors**
+
+Raises an error without a label or a callback, or before the viewer has
+started.
+
+**Example**
+
+	onon.bind("gp", function()
+	  onon.prompt({ label = "Page" }, function(text)
+	    if text then onon.page(tonumber(text)) end
+	  end)
+	end)
 
 
 #### <code>onon.log</code>
@@ -1582,6 +1679,10 @@ These read the open document. The [Document](#document) table's fields are refre
 | <code>onon.document.outline()</code> | [Outline entry](#outline-entry)[] | Return the outline as a tree, each entry holding the entries under it in `children`. |
 | <code>onon.document.page_info(page)</code> | [Page info](#page-info) | Return a 1-based page's label and size. Sizes are unrotated PDF points; an out-of-range page raises an error. |
 | <code>onon.document.selection()</code> | [Selection](#selection) | Return the current selection: its text and where it is on each page. `pages` is empty when nothing is selected. |
+| <code>onon.document.annotations([page])</code> | [Annotation](#annotation)[] | Return a 1-based page's annotations, or without one every page's, in the order they come down each page. Links and form fields are not included, and a document that is not a PDF has none. The text they mark is read the first time it is asked for, so in a long document with many of them the first call takes a moment. |
+| <code>onon.document.add_annotation(spec)</code> | integer | Add an annotation from an [Annotation spec](#annotation-spec) and return its ID. This, `edit_annotation` and `delete_annotation` each make one edit, which `undo` undoes and `:write` saves. They raise an error when the document is not a PDF. |
+| <code>onon.document.edit_annotation(page, id, changes)</code> | none | Change the annotation with an ID on a 1-based page: `changes` is a table of those of `type`, `color` and `note` to change, as in an [Annotation spec](#annotation-spec). An empty `note` takes it off, and only one that marks text can be given a `type`, `highlight`, `underline` or `strikeout`. |
+| <code>onon.document.delete_annotation(page, id)</code> | none | Delete the annotation with an ID on a 1-based page. |
 | <code>plugin.document:page_text(page, callback)</code> | [Handle](#handle) | Extract a page's text asynchronously, calling `callback` with a [Page text result](#page-text-result). |
 | <code>plugin.document:page_links(page, callback)</code> | [Handle](#handle) | Read a page's links asynchronously, calling `callback` with a [Page links result](#page-links-result). |
 
@@ -1730,6 +1831,37 @@ Every field is a string, empty when the document does not give it.
 |---|---|---|
 | <code>page</code> | integer | The 1-based page. |
 | <code>quads</code> | [Rectangle](#rectangle)[] | The bounding rectangle of each piece of the selection on it. |
+
+#### Annotation
+
+**Source:** `onon.document.annotations()`
+
+| Field | Type | Description |
+|---|---|---|
+| <code>id</code> | integer | Its ID, for `edit_annotation` and `delete_annotation`. It stays the same as other annotations change, except for the few PDFs that write annotations into the page itself, where it is negative. |
+| <code>page</code> | integer | The 1-based page it is on. |
+| <code>type</code> | string | `highlight`, `underline`, `strikeout` or `note`, or for one onon does not add its PDF type in lower case, such as `ink`. |
+| <code>text</code> | string | The text it marks, on one line; empty when it marks none. |
+| <code>note</code> | string | Its note, or empty. |
+| <code>author</code> | string | Who made it, when it says; else empty. |
+| <code>color</code> | string or nil | Its colour as `#rrggbb`, when it has one. |
+| <code>bounds</code> | [Rectangle](#rectangle) | Its area on the page. |
+| <code>quads</code> | [Rectangle](#rectangle)[] | The bounding rectangle of each piece of text it marks. |
+| <code>modified</code> | integer or nil | When it last changed, in Unix seconds, when it says. |
+
+#### Annotation spec
+
+**Source:** `onon.document.add_annotation()`
+
+The text selected can be marked with the `page` and `quads` of each of `onon.document.selection().pages`.
+
+| Field | Type | Description |
+|---|---|---|
+| <code>page</code> | integer | The 1-based page to add it to. |
+| <code>quads</code> | [Rectangle](#rectangle)[] | The areas to mark. A `note` is put at the first. |
+| <code>type</code> | string | `highlight`, `underline`, `strikeout` or `note`, an icon that marks no text; `highlight` unless given. |
+| <code>color</code> | string | Its colour, as `#rrggbb` or by name, as the `annotations` option has it; the last one used for its type unless given. |
+| <code>note</code> | string | Its note, which may have several lines. |
 
 #### Page link
 
@@ -1983,7 +2115,7 @@ A `plugin:job` result. `success` needs the process to exit with 0, in time.
 
 **Source:** `onon.load_document()`
 
-A document `onon.load_document` loaded without a tab, to read or draw a file other than the one shown. It is not in the tabs, the recent files or the session. At most 8 are open at once: opening another closes the one used least recently. They close when the configuration reloads. `metadata`, `outline` and `page_info` raise an error unless it is open.
+A document `onon.load_document` loaded without a tab, to read or draw a file other than the one shown. It is not in the tabs, the recent files or the session. At most 8 are open at once: opening another closes the one used least recently. They close when the configuration reloads. `metadata`, `outline`, `page_info` and `annotations` raise an error unless it is open.
 
 | Field | Type | Description |
 |---|---|---|
@@ -1994,6 +2126,7 @@ A document `onon.load_document` loaded without a tab, to read or draw a file oth
 | <code>metadata()</code> | function | Returns its [Document metadata](#document-metadata), as `onon.document.metadata()` does the shown document's. |
 | <code>outline()</code> | function | Returns its outline, a list of [Outline entry](#outline-entry) tables. |
 | <code>page_info(page)</code> | function | Returns [Page info](#page-info) for a 1-based page. |
+| <code>annotations([page])</code> | function | Returns its annotations, a list of [Annotation](#annotation) tables, as `onon.document.annotations` does. |
 | <code>page_text(page, callback)</code> | function | Reads a page's text asynchronously, as `plugin.document:page_text` does. Returns a [Handle](#handle). |
 | <code>page_links(page, callback)</code> | function | Reads a page's links asynchronously, as `plugin.document:page_links` does. Returns a [Handle](#handle). |
 | <code>prepare_page(page, width [, callback])</code> | function | Renders a 1-based page ahead of drawing it, as sharp as `canvas:document_page` draws it `width` logical pixels wide in this window, so that it is there the first time it is drawn rather than the page's colour. The callback, if given, is called with a [Page prepared result](#page-prepared-result) once it is rendered, straight away if it already is. With a callback, returns a [Handle](#handle). |
@@ -2095,6 +2228,16 @@ What `plugin:on(event, callback)` and `onon.config:on(event, callback)` give the
 | <code>active</code> | boolean | Whether text is selected. |
 | <code>text</code> | string | The selected text. |
 | <code>pages</code> | integer[] | The 1-based pages the selection covers, in order. [`onon.document.selection()`](#selection) gives where on them. |
+
+### Annotations event
+
+**Source:** `annotations_changed` callback
+
+`annotations_changed`, when an annotation is added, edited or deleted, or that is undone or redone.
+
+| Field | Type | Description |
+|---|---|---|
+| <code>page</code> | integer | The 1-based page it was on. [`onon.document.annotations(page)`](#annotation) gives what is on it now. |
 
 ### Page event
 
@@ -2245,7 +2388,7 @@ A row is a string, its text, or a table of these fields. Other fields are the pl
 | <code>canvas:document_page(doc, page, x, y, w [, h])</code> | A page of a [Background document](#background-document), fitted to the width, or within the width and height, upright: the page's colour until it renders, which it does once first drawn or once the document's `prepare_page` asks, cut to the corners of a panel whose corners are round, and nothing for a page it does not have or a document that failed to open. Returns its width and height. |
 | <code>canvas:animate(key, target [, animation])</code> | Nothing; returns where the value named `key` is on its way to `target`, gliding as the animation's timing says, `"200ms ease-out"` unless given; a value not asked for on the frame before is at its target. Return true from the draw function while it moves. |
 | <code>canvas:region(id, x, y, w, h)</code> | Nothing; names the rect for the pointer events over it, which carry the id. Returns whether the pointer is over it, for drawing it hovered. |
-| <code>canvas:input(id, x, y, w [, options])</code> | The text field `id`, `w` wide, with options `placeholder`, `secret` (bullets for a password) and `lines` (more than one wraps and takes newlines). Returns its width and height. See [Typing](#typing). |
+| <code>canvas:input(id, x, y, w [, options])</code> | The text field `id`, `w` wide, with options `placeholder`, `secret` (bullets for a password) and `lines` (more than one wraps, and takes a new line with the `new_line` action, on Shift-Enter). Returns its width and height. See [Typing](#typing). |
 | <code>canvas:button(id, x, y, w, label)</code> | A button, `w` wide, clicked with the pointer, or with Space or Enter when Tab reaches it; `on_click(id)` hears of it. Returns its width and height. |
 | <code>canvas:column([options])</code> | Nothing; returns a column that lays out what it draws down the canvas: see [Columns](#columns). |
 | <code>canvas:checkbox(id, x, y, label, checked)</code> | A check box with its label, clicked as a button is; the plugin keeps whether it is checked, as `on_click` tells it. Returns its width and height. |
@@ -2273,10 +2416,10 @@ Everything a canvas draws out of sight, below or above what shows of the body, i
 ### Typing
 
 - `prompt = "Open"` puts a text field in the header, labelled with it, whose text is the query: typing filters a list without /, and Enter chooses the selected row, or runs `on_submit` if the view has one.
-- `canvas:input` draws a text field. The first drawn has the typing until Tab, Shift-Tab or a click moves it; Tab and Shift-Tab move through the prompt, fields, buttons and check boxes in the order they are drawn. `view:field(id)` and `view:set_field(id, text)` read and write a field's text, before the view opens too, and `view:fields()` gives them all, as an `on_submit` reading a form wants.
-- A row with `edit` is typed into in place: Enter or a click on it, or `view:edit_row(index)`, turns its secondary text into the text being typed, all of it selected, with the hint after the row's text while there is room. `on_input` and `on_submit` hear it by the row's `id`, or its value without one; Enter keeps the text, and Escape drops it, with no callback. While it is typed into, the keys edit it rather than move through the list. onon's print dialog and options menu type their values this way.
-- Fields and prompts edit as onon's own prompt does, with the same keys, a press placing the cursor, a drag selecting, and copy, cut and paste with the clipboard actions. Text an input method is composing shows underlined at the cursor. In a field of more than one line, Enter starts a new line, Ctrl- or Cmd-Enter submits, and the arrows, Home and End move by line.
-- A menu has the keys while it is open. A panel takes them when clicked, if it has fields, buttons, check boxes, a prompt or `on_key`, or from `view:focus()`, until Escape, a click elsewhere, or `view:blur()`; `view:focused()` says whether it has them.
+- `canvas:input` draws a text field. The first drawn has the typing until Tab, Shift-Tab or a click moves it; Tab and Shift-Tab move through the prompt, fields, buttons and check boxes in the order they are drawn. `view:field(id)` and `view:set_field(id, text)` read and write a field's text, before the view opens too, and `view:fields()` gives them all, as an `on_submit` reading a form wants. In a field of more than one line, Enter is a new line too if the view has no `on_submit`.
+- A row with `edit` is typed into in place: Enter or a click on it, or `view:edit_row(index)`, turns its secondary text into the text being typed, all of it selected, with the hint after the row's text while there is room. `on_input` and `on_submit` hear it by the row's `id`, or its value without one; the `confirm` action keeps the text, and `close` drops it, with no callback. While it is typed into, the keys edit it rather than move through the list. onon's print dialog and options menu type their values this way.
+- Fields and prompts edit as onon's own prompt does, with the same keys, a press placing the cursor, a drag selecting, and copy, cut and paste with the clipboard actions. Text an input method is composing shows underlined at the cursor. In a field of more than one line, the arrows, Home and End move by line.
+- A menu has the keys while it is open. A panel takes them when clicked, if it has fields, buttons, check boxes, a prompt or `on_key`, or from `view:focus()`, until the `close` action, a click elsewhere, or `view:blur()`; `view:focused()` says whether it has them.
 
 ### Callbacks
 
@@ -2399,7 +2542,7 @@ Each plugin has an isolated local-module cache and search root. It may require a
 
 A successful `:reload-config` replaces the Lua state and cancels all handles and jobs from the old generation without invoking their callbacks. If reload fails, the previous state and its operations remain active. A failed plugin load rolls back that plugin and cancels work it started. Viewer shutdown emits `shutdown` before runtime close; close then cancels remaining operations and jobs. Storage is keyed by plugin ID in the session database and survives reloads and application restarts.
 
-Supported events are `app_ready`, `document_open_pre`, `document_opened`, `document_close_pre`, `document_closed`, `document_reloaded`, `config_reloaded`, `mouse_button_pre`, `mouse_button`, `selection_changed`, `page_changed`, `zoom_changed`, `option_changed`, `tab_changed`, `tab_list_changed`, and `shutdown`. Each callback is given a table, listed in [Events](#events). `page_changed` and `zoom_changed` are emitted once per frame with the settled value, so a continuous gesture reports where it came to rest. Event callbacks run in subscription order within each plugin; returning true marks an event consumed where the host supports consumption but does not stop later callbacks.
+Supported events are `app_ready`, `document_open_pre`, `document_opened`, `document_close_pre`, `document_closed`, `document_reloaded`, `config_reloaded`, `mouse_button_pre`, `mouse_button`, `selection_changed`, `annotations_changed`, `page_changed`, `zoom_changed`, `option_changed`, `tab_changed`, `tab_list_changed`, and `shutdown`. Each callback is given a table, listed in [Events](#events). `page_changed` and `zoom_changed` are emitted once per frame with the settled value, so a continuous gesture reports where it came to rest. Event callbacks run in subscription order within each plugin; returning true marks an event consumed where the host supports consumption but does not stop later callbacks.
 
 Plugins are found in every one of the platform plugin directories, and rescanned by `:reload-config`: on Linux `/usr/lib/onon/plugins`, `$XDG_DATA_HOME/onon/plugins` (or `~/.local/share/onon/plugins`), `$XDG_CONFIG_HOME/onon/plugins`, `~/.config/onon/plugins` and each `$XDG_CONFIG_DIRS/onon/plugins`; on macOS `~/Library/Application Support/onon/plugins` and `~/.config/onon/plugins`; on Windows `%LOCALAPPDATA%\onon\plugins` and `%APPDATA%\onon\plugins`. Where two have a plugin with the same id, the first wins. Disable plugin discovery with `--no-plugins`, or start from built-in defaults with `--no-config`, which also skips the generated settings file.
 

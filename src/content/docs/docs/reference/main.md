@@ -160,7 +160,7 @@ Colours are `"#RRGGBB"` or `{ r, g, b }`. The `alt` table holds the colours used
 | <code>tab_bar_style</code> | string | <code>&#34;bar&#34;</code> | Tab bar layout: bar, along the window's edge, or pill, tabs floating over the page as pills. |
 | <code>motion.scale</code> | number | <code>1</code> | Speed of every animation: 1 as given, 2 twice as slow, 0 for no motion at all. |
 | <code>motion.force_reduced</code> | boolean | <code>false</code> | Use reduced motion whether or not the OS asks for less motion. |
-| <code>motion.panel</code> | motion | <code>&#34;fade 120ms ease-out&#34;</code> | Menus, panels and completion opening and closing. A slide comes in from the side the view is anchored to. A view given another size glides to it in the time it takes to open. |
+| <code>motion.panel</code> | motion | <code>&#34;fade 120ms ease-out&#34;</code> | Menus, panels, completion and a prompt's box opening and closing. A slide comes in from the side the view is anchored to. A view given another size glides to it in the time it takes to open. |
 | <code>motion.rows</code> | motion | <code>&#34;none&#34;</code> | A list's rows as its view opens and closes, one after another with stagger. |
 | <code>motion.selection</code> | motion | <code>&#34;glide 80ms ease-out&#34;</code> | The selected row's highlight moving to another row: glide moves it there, other tracks bring the new one in and take the old one out. keys, set by name, is its move when the pointer did not make it, as change unless set; press, its tracks as Enter or the pointer holds it down, and the row is then chosen as they are let go. |
 | <code>motion.overview_selection</code> | motion | <code>&#34;glide 80ms ease-out&#34;</code> | The outline round the overview's selected page moving to another, as selection does, keys too. |
@@ -459,7 +459,7 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>confirm</code> | <code>&lt;CR&gt;</code> |  |  |  | false |
 | <code>new_line</code> | <code>&lt;S-CR&gt;</code> |  |  |  | false |
 | <code>expand_prompt</code> |  |  |  |  | false |
-| <code>edit_in_editor</code> |  |  |  |  | false |
+| <code>edit_in_editor</code> | <code>&lt;C-g&gt;</code> (insert) |  |  |  | false |
 | <code>zoom_in</code> | <code>+</code>, <code>=</code> | <code>&lt;D-=&gt;</code>, <code>&lt;D-S-=&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | true |
 | <code>zoom_out</code> | <code>-</code> | <code>&lt;D--&gt;</code> | <code>&lt;C--&gt;</code>, <code>&lt;C-kMinus&gt;</code> | <code>&lt;C--&gt;</code>, <code>&lt;C-kMinus&gt;</code> | true |
 | <code>reset_zoom</code> | <code>0</code> | <code>&lt;D-0&gt;</code> | <code>&lt;C-0&gt;</code> | <code>&lt;C-0&gt;</code> | false |
@@ -476,15 +476,15 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>clear_search</code> |  |  |  |  | false |
 | <code>select_text</code> | <code>v</code> |  |  |  | false |
 | <code>select_lines</code> | <code>V</code> |  |  |  | false |
-| <code>select_block</code> |  |  |  |  | false |
+| <code>select_block</code> | <code>&lt;C-v&gt;</code> (visual) |  |  |  | false |
 | <code>next_word</code> | <code>w</code> |  |  |  | true |
 | <code>prev_word</code> | <code>b</code> |  |  |  | true |
 | <code>word_end</code> | <code>e</code> |  |  |  | true |
-| <code>line_start</code> | <code>^</code> |  |  |  | false |
+| <code>line_start</code> | <code>^</code>, <code>0</code> (visual) |  |  |  | false |
 | <code>line_end</code> | <code>$</code> |  |  |  | false |
 | <code>next_paragraph</code> | <code>}</code> |  |  |  | true |
 | <code>prev_paragraph</code> | <code>{</code> |  |  |  | true |
-| <code>swap_ends</code> |  |  |  |  | false |
+| <code>swap_ends</code> | <code>o</code> (visual) |  |  |  | false |
 | <code>highlight_selection</code> | <code>H</code> |  |  |  | false |
 | <code>annotate</code> | <code>i</code> |  |  |  | false |
 | <code>add_note</code> | <code>gn</code> |  |  |  | false |
@@ -527,7 +527,7 @@ Keys in a system's own column are bound there as well as the default keys.
 
 A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j`, so binding a sequence that begins with one is an error. `goto_page` goes to the page counted, as in `12g`, and does nothing without a count. `set_mark` and `jump_mark` take the next key as the mark's letter; after `jump_mark`, `'` or its own key again goes to the place before the last jump.
 
-`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection`, `annotate` and `close` actions move it or act on what it selected (marking the text goes back to the cursor, and `close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them share the keys of actions with no use in text: while the cursor is there, a key bound to `reset_zoom` (`0`) is `line_start`, one bound to `outline` (`o`) is `swap_ends`, and one bound to `paste` (`<C-v>`) is `select_block`. `annotate` lists the entries of the `annotations` option to mark the selection as one, `add_note` marks it with a note, as `:annotate note` does, and `highlight_selection` highlights it at once in the last colour used, as `:annotate highlight` does; bind a Lua callback that runs `onon.command("annotate underline")` or the like for a key of its own. With nothing selected, `annotate`, `highlight_selection` and `delete_annotation` change or delete the annotation the cursor is on, and `add_note` opens its note, or puts a new one beside the line where there is none, or without the cursor at the pointer; `next_annotation` and `prev_annotation` take the cursor to the next and previous, showing its note; without the cursor they act on the one under the pointer, and scroll to it.
+`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection`, `annotate` and `close` actions move it or act on what it selected (marking the text goes back to the cursor, and `close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them have default keys that do something else without the cursor, [bound for visual mode](#modes): `0` is `line_start`, `o` is `swap_ends` and `<C-v>` is `select_block`. `annotate` lists the entries of the `annotations` option to mark the selection as one, `add_note` marks it with a note, as `:annotate note` does, and `highlight_selection` highlights it at once in the last colour used, as `:annotate highlight` does; bind a Lua callback that runs `onon.command("annotate underline")` or the like for a key of its own. With nothing selected, `annotate`, `highlight_selection` and `delete_annotation` change or delete the annotation the cursor is on, and `add_note` opens its note, or puts a new one beside the line where there is none, or without the cursor at the pointer; `next_annotation` and `prev_annotation` take the cursor to the next and previous, showing its note; without the cursor they act on the one under the pointer, and scroll to it.
 
 Printable keys are written as the character they type with the current keyboard layout, so on a US keyboard Shift+1 is `!`. Letters are case-sensitive: `J` is Shift+j, or j with Caps Lock on. On layouts without Latin letters, letter keys are read as their QWERTY letters. Write `<` as `<lt>`.
 
@@ -550,6 +550,16 @@ Other keys are written by name in angle brackets. Names are case-insensitive.
 | `<F1>` to `<F24>` | Function keys. |
 | `<k0>` to `<k9>` | Keypad digits. |
 | `<kPlus>`, `<kMinus>`, `<kMultiply>`, `<kDivide>`, `<kPoint>` | Keypad operators. |
+
+### Modes
+
+As in Vim, a binding can be for a mode: `onon.bind("o", onon.swap_ends, { mode = "v" })` has `o` go to the other end of the selection in visual mode, and leaves it for the outline elsewhere. `mode` is a mode's name or its first letter, or a list of them, as `{ "n", "v" }`. A binding made without one is for every mode, and one for the mode the keys are in is used in place of it. `onon.unbind("o", { mode = "v" })` takes only that one away. `:keybinds` shows the mode after the key, as `o (visual)`, and `onon.mode()` gives the current one.
+
+| Mode | Letter | While |
+|---|---|---|
+| `visual` | `v` | `select_text`'s cursor is on the page, selecting or not, and no prompt or menu is over it. |
+| `insert` | `i` | Text is typed: in any prompt, the command line and search included, a field of a view, or the search of a list. A binding for it takes one key that types nothing, such as `<C-g>` or `<F2>`. |
+| `normal` | `n` | Neither of the others, menus included. |
 
 ### Modifiers
 
@@ -584,9 +594,9 @@ A bound button event replaces that button's built-in behaviour, such as text sel
 
 ### Editing a prompt
 
-While a prompt is open, these keys edit its text before any binding of theirs runs. On every system, Left and Right move a character and with Ctrl a word, Home and End go to the ends of the line and with Ctrl of the text, Shift with any of them selects, Backspace and Delete delete a character and with Ctrl a word, `<C-w>` deletes the word before the cursor, and `<C-v>` pastes. Up and Down step through the prompt's history, or in a prompt of more than one line move by line. `<C-a>` on Windows and Linux, and `<D-a>` on macOS, selects all of it.
+While a prompt is open, these keys edit its text before any binding of theirs runs, but one for [insert mode](#modes). On every system, Left and Right move a character and with Ctrl a word, Home and End go to the ends of the line and with Ctrl of the text, Shift with any of them selects, Backspace and Delete delete a character and with Ctrl a word, `<C-w>` deletes the word before the cursor, and `<C-v>` pastes. Up and Down step through the prompt's history, or in a prompt of more than one line move by line. `<C-a>` on Windows and Linux, and `<D-a>` on macOS, selects all of it.
 
-Other keys run their bindings. `confirm` (`<CR>`) finishes the text and `close` (`<Esc>`) drops it. In a note, or a form's field that takes more than one line, `new_line` (`<S-CR>`) starts a new one, which takes the prompt out of the status bar into a box; `expand_prompt` does that on its own, and puts it back. `edit_in_editor` opens the text in the editor the `editor` option names, and takes back what is saved there each time it is saved; while text is typed, a key bound to `goto_page_prompt` (`<C-g>`) does that. `new_line` and `edit_in_editor` work in the fields of plugins' views too.
+Other keys run their bindings. `confirm` (`<CR>`) finishes the text and `close` (`<Esc>`) drops it. In a note, or a form's field that takes more than one line, `new_line` (`<S-CR>`) starts a new one, which takes the prompt out of the status bar into a box; `expand_prompt` does that on its own, and puts it back. `edit_in_editor` opens the text in the editor the `editor` option names, and takes back what is saved there each time it is saved; its key, `<C-g>`, is [bound for insert mode](#modes), and such bindings come before the editing keys above too. `new_line` and `edit_in_editor` work in the fields of plugins' views too, and `onon.prompt` asks a question of its own in a prompt.
 
 On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Backspace or Delete works by word, Cmd with Left or Right goes to the ends of the line, and with Up or Down of the text, Cmd-Backspace deletes to the start of the line, and `<C-a>`, `<C-e>`, `<C-b>`, `<C-f>`, `<C-h>`, `<C-d>` and `<C-k>` work as in Emacs.
 
@@ -667,7 +677,7 @@ Every function is listed below, then described under the group it belongs to. Lu
 
 | Function | Summary |
 |---|---|
-| [<code>onon.bind(key, action)</code>](#ononbind) | binds a key sequence to an action or Lua callback. |
+| [<code>onon.bind(key, action[, opts])</code>](#ononbind) | binds a key sequence to an action or Lua callback. |
 | [<code>onon.bind_mouse(event, action)</code>](#ononbind_mouse) | binds a mouse event to an action or Lua callback. |
 | [<code>onon.cache.clear()</code>](#ononcacheclear) | drops all rendered tiles and thumbnails. |
 | [<code>onon.cache.entries()</code>](#ononcacheentries) | returns the number of cached page tiles and thumbnails. |
@@ -696,6 +706,7 @@ Every function is listed below, then described under the group it belongs to. Lu
 | [<code>onon.pick_directory(callback)</code>](#ononpick_directory) | opens the native directory picker and invokes a callback with its result. |
 | [<code>onon.pick_file(callback)</code>](#ononpick_file) | opens the native document picker, filtered to the formats this build can open, and invokes a callback with its result. |
 | [<code>onon.plugin.register(id[, spec])</code>](#ononpluginregister) | registers and returns a lazily loaded plugin module. |
+| [<code>onon.prompt(spec, callback)</code>](#ononprompt) | asks a question in onon's prompt, as notes and form fields are typed in: the status bar, or a box where the `prompts` option places `prompt`. |
 | [<code>onon.recent_files([limit])</code>](#ononrecent_files) | returns recent document paths. |
 | [<code>onon.register_scheme(name, resolve)</code>](#ononregister_scheme) | makes name: a scheme that :open, onon.open and the command line accept, resolved by a function to the URL or path to open. |
 | [<code>onon.render_mode([mode])</code>](#ononrender_mode) | reads or changes the render mode. Valid modes are continuous and single. |
@@ -711,7 +722,7 @@ Every function is listed below, then described under the group it belongs to. Lu
 | [<code>onon.tabs.open([path])</code>](#onontabsopen) | opens a document in a new tab after the one shown, or shows the tab that already has it open. |
 | [<code>onon.tabs.select(index)</code>](#onontabsselect) | shows the tab at index. |
 | [<code>onon.ui.create(spec)</code>](#ononuicreate) | creates a view: a menu or panel of rows, or a body a plugin draws, with text fields, buttons and check boxes, placed in the window, pinned to a point or page, or docked. |
-| [<code>onon.unbind(key)</code>](#ononunbind) | removes a key binding. |
+| [<code>onon.unbind(key[, opts])</code>](#ononunbind) | removes a key binding. |
 | [<code>onon.unbind_mouse(event)</code>](#ononunbind_mouse) | removes a mouse binding. |
 | [<code>onon.version()</code>](#ononversion) | returns onon's version. |
 | [<code>onon.zoom([scale])</code>](#ononzoom) | reads or changes the zoom and clamps values to the configured range. |
@@ -1213,7 +1224,7 @@ Raises an error when there is no tab at index.
 
 #### <code>onon.bind</code>
 
-<code>onon.bind(key, action)</code> binds a key sequence to an action or Lua callback.
+<code>onon.bind(key, action[, opts])</code> binds a key sequence to an action or Lua callback.
 
 **Parameters**
 
@@ -1221,29 +1232,36 @@ Raises an error when there is no tab at index.
     sequence, such as `j`, `<PgDn>`, `<C-p>`, or `gg`. See
     [Key and mouse names](#key-and-mouse-names).
   - action: A bindable action such as onon.next_page, or a Lua callback.
+  - opts: Optional table. `mode` is the mode the binding is for, `"n"`, `"v"`
+    or `"i"` as in Vim, or a list of them; see [Modes](#modes). Left out, it
+    is for every mode.
 
 **Returns**
 
-Nothing. A later binding replaces an earlier binding for the same key.
+Nothing. A later binding replaces an earlier binding for the same key and
+mode.
 
 **Errors**
 
-Raises an error when the key or action is invalid.
+Raises an error when the key, action or mode is invalid.
 
 **Example**
 
 	onon.bind("<C-p>", function()
 	  onon.page(1)
 	end)
+	onon.bind("<C-e>", onon.edit_in_editor, { mode = "i" })
 
 
 #### <code>onon.unbind</code>
 
-<code>onon.unbind(key)</code> removes a key binding.
+<code>onon.unbind(key[, opts])</code> removes a key binding.
 
 **Parameters**
 
   - key: The key or key sequence to remove.
+  - opts: Optional table. `mode` is the mode of the binding to remove, or a
+    list, as in `onon.bind`; without it, the one for every mode is.
 
 **Returns**
 
@@ -1251,11 +1269,12 @@ Nothing. Removing an unbound key is harmless.
 
 **Errors**
 
-Raises an error when the key is invalid.
+Raises an error when the key or mode is invalid.
 
 **Example**
 
 	onon.unbind("<C-p>")
+	onon.unbind("<C-g>", { mode = "i" })
 
 
 #### <code>onon.bind_mouse</code>
@@ -1329,7 +1348,9 @@ Raises an error when the command is invalid or cannot be executed.
 
 **Returns**
 
-The current input mode: normal, command, goto, or search; nil without a viewer host.
+The current input mode: normal; visual, with `select_text`'s cursor on the
+page; command, goto or search, in those prompts; or insert, where any other
+text is typed. nil without a viewer host.
 
 **Example**
 
@@ -1393,6 +1414,40 @@ The current message as a string.
 
 	onon.message("ready")
 	local current = onon.message()
+
+
+#### <code>onon.prompt</code>
+
+<code>onon.prompt(spec, callback)</code> asks a question in onon's prompt, as notes and form fields are
+typed in: the status bar, or a box where the `prompts` option places
+`prompt`.
+
+**Parameters**
+
+  - spec: A table of `label`, what is asked for, which is required; `text`,
+    what is there to start with; `lines`, true to take more than one line,
+    with `new_line` or an editor, as in a note; and `secret`, true to hide
+    what is typed.
+  - callback: Receives the text typed, exactly as typed, once `confirm`
+    (Enter) is pressed, or nil if the prompt is closed instead.
+
+**Returns**
+
+Nothing. A prompt already open is closed for it, but menus stay open under
+it, and it may be asked from either callback to ask one thing after another.
+
+**Errors**
+
+Raises an error without a label or a callback, or before the viewer has
+started.
+
+**Example**
+
+	onon.bind("gp", function()
+	  onon.prompt({ label = "Page" }, function(text)
+	    if text then onon.page(tonumber(text)) end
+	  end)
+	end)
 
 
 #### <code>onon.log</code>
