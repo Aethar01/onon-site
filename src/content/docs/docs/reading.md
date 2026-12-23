@@ -59,7 +59,9 @@ onon.o.annotations = {
 }
 ```
 
-<kbd>]</kbd> and <kbd>[</kbd> go to the next and previous annotation, and <kbd>g</kbd><kbd>a</kbd> lists them all with their notes. <kbd>i</kbd> changes the one the cursor or the pointer is on, or its note, and <kbd>x</kbd> deletes it; both work in the list too. Resting the pointer on an annotation shows its note.
+<kbd>]</kbd> and <kbd>[</kbd> go to the next and previous annotation, and <kbd>g</kbd><kbd>a</kbd> lists them all with their notes. <kbd>i</kbd> changes the one the cursor or the pointer is on, or its note, and <kbd>x</kbd> deletes it; both work in the list too. A small mark shows where there is a note. Rest the pointer on it, or go to it with <kbd>]</kbd> or <kbd>[</kbd>, to read it.
+
+<kbd>g</kbd><kbd>n</kbd> adds a note: to the selected text, or with nothing selected, beside the cursor's line or wherever the pointer is, such as on a figure.
 
 <kbd>u</kbd> and <kbd>U</kbd> undo and redo. While there are unsaved edits the status bar can show `[+]`. <kbd>Ctrl</kbd>-<kbd>s</kbd> (Cmd-S on macOS) or `:w` saves them into the PDF, so other viewers see them, and `:w copy.pdf` saves a copy instead. With `onon.o.autosave = true` in your configuration, edits are saved as you make them.
 
