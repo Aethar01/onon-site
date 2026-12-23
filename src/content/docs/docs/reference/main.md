@@ -30,6 +30,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>completion_max_items</code> | integer | <code>10</code> | Maximum command-completion rows. |
 | <code>copy_on_select</code> | boolean | <code>true</code> | Copy selected text to the clipboard when the mouse selection is released. |
 | <code>dual_page</code> | boolean | <code>false</code> | Start in dual-page mode. |
+| <code>editor</code> | string | <code>&#34;&#34;</code> | Command that edit_in_editor opens the text being typed with, and open_config the config, such as `code --wait {file}`, {file} being the file to edit, at the end if not given. An editor that runs in a terminal needs the terminal's own command, such as `ghostty -e nvim {file}`, or on macOS `open -na Ghostty --args -e /opt/homebrew/bin/nvim {file}`. Empty for the system's text editor. |
 | <code>first_page_offset</code> | boolean | <code>true</code> | Treat the first page as a standalone cover in dual-page mode. |
 | <code>fit_mode</code> | string | <code>&#34;page&#34;</code> | Initial fit mode: page, width, height, or manual. |
 | <code>hint_chars</code> | string | <code>&#34;asdfghjkl&#34;</code> | Characters used for link hint labels, in order of preference. |
@@ -62,7 +63,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>page_gap_vertical</code> | integer | <code>0</code> | Vertical gap between page rows. |
 | <code>pinch_sensitivity</code> | number | <code>1</code> | Trackpad pinch zoom sensitivity; 1 preserves the gesture scale. |
 | <code>prompt_history_max</code> | integer | <code>100</code> | Maximum entries kept in each of the command and search prompt histories; 0 keeps none. |
-| <code>prompts</code> | table | <code>{}</code> | Where prompts sit, by name, such as { command = { anchor = "center", width = "50%" } }: each is "bar", in the status bar as by default, or a box of its own with an anchor, as views take, centred if not given, and a width in logical pixels or a percentage, half the window if not given. Prompts: command, go_to, password, prompt, search. |
+| <code>prompts</code> | table | <code>{}</code> | Where prompts sit, by name, such as { command = { anchor = "center", width = "50%" } }: each is "bar", in the status bar as by default, or a box of its own with an anchor, as views take, centred if not given, and a width in logical pixels or a percentage, half the window if not given. note and field, a form's, sit where prompt does unless given, and in a box they take more than one line. Prompts: command, field, go_to, note, password, prompt, search. |
 | <code>recent_files_max</code> | integer | <code>20</code> | Maximum recent files retained and displayed. |
 | <code>render_mode</code> | string | <code>&#34;continuous&#34;</code> | Initial render mode: continuous or single. |
 | <code>render_oversample</code> | number | <code>1</code> | Render scale multiplier; values above 1 supersample. |
@@ -314,7 +315,7 @@ Every element starts from `shape = "rect", radius = 0, fill = "none", border = {
 | <code>tab_hover</code> | A tab under the pointer, other than the tab shown, fading in and out as motion's hover says. Starts from <code>tab</code>. | shape, radius, fill, border, shadow, opacity, shader, draw, text, secondary, bold, padding | <code>fill = &#34;foreground/6&#34;, secondary = &#34;accent&#34;, padding = { 4, 14 }</code> |
 | <code>loader</code> | The drops bouncing on a page still rendering; its box is the page. | fill, opacity, draw | <code>fill = &#34;muted&#34;</code> |
 | <code>autoscroll_marker</code> | The marker where autoscroll started: its fill, its outline as its border, and its width. | fill, border, opacity, width, draw | <code>fill = &#34;#fafafad7&#34;, border = { width = 1.2, color = &#34;#282828e6&#34; }, width = 32</code> |
-| <code>note_mark</code> | The mark where a page has a note, and, smaller, at the end of text marked with one. Its width, which is its height too, is in points of the page, so it grows with the page. | shape, radius, fill, border, shadow, opacity, shader, draw, width | <code>shape = &#34;M20%,0 L80%,0 Q100%,0 100%,20% L100%,58% Q100%,78% 80%,78% L50%,78% L22%,100% L22%,78% L20%,78% Q0,78% 0,58% L0,20% Q0,0 20%,0 Z&#34;, fill = &#34;accent&#34;, width = 10</code> |
+| <code>note_mark</code> | The mark where a page has a note, and, smaller, at the end of text marked with one. Its width, which is its height too, is in points of the page, so it grows with the page. | shape, radius, fill, border, shadow, opacity, shader, draw, width | <code>shape = &#34;M10%,0 H64% L90%,26% V100% H10% Z M27%,42% V52% H73% V42% Z M27%,64% V74% H60% V64% Z&#34;, fill = &#34;accent&#34;, width = 10</code> |
 | <code>page_cursor</code> | The cursor on the page, over the character it is on, which shows through it. | shape, radius, fill, border, shadow, opacity, shader, draw | <code>fill = &#34;accent/63&#34;</code> |
 | <code>page_selection</code> | Selected text on the page, its lines joined into one shape. Its fill is multiplied into light pages and added to dark ones, so the text stays sharp. Its corners share one radius, its border goes all round, and its left and top padding set both sides of it off the text. Text at a slant takes the fill alone. | radius, fill, border, opacity, shader, padding | <code>fill = &#34;selection&#34;</code> |
 | <code>page</code> | Each page of the document, its fill showing until the page renders. Pages turned other than by quarter turns are drawn plain. | shape, radius, fill, border, shadow | <code>fill = &#34;page&#34;, shadow = &#34;0 2 1 0 shadow&#34;</code> |
@@ -404,6 +405,8 @@ The canvas's coordinates are logical pixels from the box's top left, and may rea
 
 Colours are written as in the elements table, and the element's `opacity` applies to them. Panels and the link preview draw their border over their contents, which they do only when the function called `canvas:default()`. If the function fails, the element is drawn as it would be without it, the error is reported once, and the function is not called again until the configuration changes.
 
+onon keeps what the function drew and draws that again, rather than run it on every frame, while the box, the element and `alt` are the same and no other Lua has run. So it can build paths and colours freely, and costs nothing while nothing changes. One that reads `state.time`, calls a function of `onon`, `os` or `io` or `math.random`, or draws a page, an image or a value moving with `canvas:animate` runs on every frame, so for drawing that stays still, read options such as `onon.options.shaders` outside the function.
+
 ```lua
 onon.theme.elements.row_selected.draw = function(canvas, box, state)
   canvas:default()
@@ -454,6 +457,9 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>outline</code> | <code>o</code> |  |  |  | false |
 | <code>overview</code> | <code>O</code> |  |  |  | false |
 | <code>confirm</code> | <code>&lt;CR&gt;</code> |  |  |  | false |
+| <code>new_line</code> | <code>&lt;S-CR&gt;</code> |  |  |  | false |
+| <code>expand_prompt</code> |  |  |  |  | false |
+| <code>edit_in_editor</code> |  |  |  |  | false |
 | <code>zoom_in</code> | <code>+</code>, <code>=</code> | <code>&lt;D-=&gt;</code>, <code>&lt;D-S-=&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | true |
 | <code>zoom_out</code> | <code>-</code> | <code>&lt;D--&gt;</code> | <code>&lt;C--&gt;</code>, <code>&lt;C-kMinus&gt;</code> | <code>&lt;C--&gt;</code>, <code>&lt;C-kMinus&gt;</code> | true |
 | <code>reset_zoom</code> | <code>0</code> | <code>&lt;D-0&gt;</code> | <code>&lt;C-0&gt;</code> | <code>&lt;C-0&gt;</code> | false |
@@ -578,9 +584,11 @@ A bound button event replaces that button's built-in behaviour, such as text sel
 
 ### Editing a prompt
 
-While a prompt is open, these keys edit its text before any binding of theirs runs. On every system, Left and Right move a character and with Ctrl a word, Home and End go to the ends, Shift with any of them selects, Backspace and Delete delete a character and with Ctrl a word, `<C-w>` deletes the word before the cursor, and `<C-v>` pastes. Up and Down step through the prompt's history. `<C-a>` on Windows and Linux, and `<D-a>` on macOS, selects all of it.
+While a prompt is open, these keys edit its text before any binding of theirs runs. On every system, Left and Right move a character and with Ctrl a word, Home and End go to the ends of the line and with Ctrl of the text, Shift with any of them selects, Backspace and Delete delete a character and with Ctrl a word, `<C-w>` deletes the word before the cursor, and `<C-v>` pastes. Up and Down step through the prompt's history, or in a prompt of more than one line move by line. `<C-a>` on Windows and Linux, and `<D-a>` on macOS, selects all of it.
 
-On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Backspace or Delete works by word, Cmd with Left or Right goes to the ends and Cmd-Backspace deletes to the start, and `<C-a>`, `<C-e>`, `<C-b>`, `<C-f>`, `<C-h>`, `<C-d>` and `<C-k>` work as in Emacs.
+Other keys run their bindings. `confirm` (`<CR>`) finishes the text and `close` (`<Esc>`) drops it. In a note, or a form's field that takes more than one line, `new_line` (`<S-CR>`) starts a new one, which takes the prompt out of the status bar into a box; `expand_prompt` does that on its own, and puts it back. `edit_in_editor` opens the text in the editor the `editor` option names, and takes back what is saved there each time it is saved; while text is typed, a key bound to `goto_page_prompt` (`<C-g>`) does that. `new_line` and `edit_in_editor` work in the fields of plugins' views too.
+
+On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Backspace or Delete works by word, Cmd with Left or Right goes to the ends of the line, and with Up or Down of the text, Cmd-Backspace deletes to the start of the line, and `<C-a>`, `<C-e>`, `<C-b>`, `<C-f>`, `<C-h>`, `<C-d>` and `<C-k>` work as in Emacs.
 
 
 ## Commands
@@ -2325,7 +2333,7 @@ A row is a string, its text, or a table of these fields. Other fields are the pl
 | <code>canvas:document_page(doc, page, x, y, w [, h])</code> | A page of a [Background document](#background-document), fitted to the width, or within the width and height, upright: the page's colour until it renders, which it does once first drawn or once the document's `prepare_page` asks, cut to the corners of a panel whose corners are round, and nothing for a page it does not have or a document that failed to open. Returns its width and height. |
 | <code>canvas:animate(key, target [, animation])</code> | Nothing; returns where the value named `key` is on its way to `target`, gliding as the animation's timing says, `"200ms ease-out"` unless given; a value not asked for on the frame before is at its target. Return true from the draw function while it moves. |
 | <code>canvas:region(id, x, y, w, h)</code> | Nothing; names the rect for the pointer events over it, which carry the id. Returns whether the pointer is over it, for drawing it hovered. |
-| <code>canvas:input(id, x, y, w [, options])</code> | The text field `id`, `w` wide, with options `placeholder`, `secret` (bullets for a password) and `lines` (more than one wraps and takes newlines). Returns its width and height. See [Typing](#typing). |
+| <code>canvas:input(id, x, y, w [, options])</code> | The text field `id`, `w` wide, with options `placeholder`, `secret` (bullets for a password) and `lines` (more than one wraps, and takes a new line with the `new_line` action, on Shift-Enter). Returns its width and height. See [Typing](#typing). |
 | <code>canvas:button(id, x, y, w, label)</code> | A button, `w` wide, clicked with the pointer, or with Space or Enter when Tab reaches it; `on_click(id)` hears of it. Returns its width and height. |
 | <code>canvas:column([options])</code> | Nothing; returns a column that lays out what it draws down the canvas: see [Columns](#columns). |
 | <code>canvas:checkbox(id, x, y, label, checked)</code> | A check box with its label, clicked as a button is; the plugin keeps whether it is checked, as `on_click` tells it. Returns its width and height. |
@@ -2353,9 +2361,9 @@ Everything a canvas draws out of sight, below or above what shows of the body, i
 ### Typing
 
 - `prompt = "Open"` puts a text field in the header, labelled with it, whose text is the query: typing filters a list without /, and Enter chooses the selected row, or runs `on_submit` if the view has one.
-- `canvas:input` draws a text field. The first drawn has the typing until Tab, Shift-Tab or a click moves it; Tab and Shift-Tab move through the prompt, fields, buttons and check boxes in the order they are drawn. `view:field(id)` and `view:set_field(id, text)` read and write a field's text, before the view opens too, and `view:fields()` gives them all, as an `on_submit` reading a form wants.
+- `canvas:input` draws a text field. The first drawn has the typing until Tab, Shift-Tab or a click moves it; Tab and Shift-Tab move through the prompt, fields, buttons and check boxes in the order they are drawn. `view:field(id)` and `view:set_field(id, text)` read and write a field's text, before the view opens too, and `view:fields()` gives them all, as an `on_submit` reading a form wants. In a field of more than one line, Enter is a new line too if the view has no `on_submit`.
 - A row with `edit` is typed into in place: Enter or a click on it, or `view:edit_row(index)`, turns its secondary text into the text being typed, all of it selected, with the hint after the row's text while there is room. `on_input` and `on_submit` hear it by the row's `id`, or its value without one; the `confirm` action keeps the text, and `close` drops it, with no callback. While it is typed into, the keys edit it rather than move through the list. onon's print dialog and options menu type their values this way.
-- Fields and prompts edit as onon's own prompt does, with the same keys, a press placing the cursor, a drag selecting, and copy, cut and paste with the clipboard actions. Text an input method is composing shows underlined at the cursor. In a field of more than one line, Enter starts a new line, Ctrl- or Cmd-Enter submits, and the arrows, Home and End move by line.
+- Fields and prompts edit as onon's own prompt does, with the same keys, a press placing the cursor, a drag selecting, and copy, cut and paste with the clipboard actions. Text an input method is composing shows underlined at the cursor. In a field of more than one line, the arrows, Home and End move by line.
 - A menu has the keys while it is open. A panel takes them when clicked, if it has fields, buttons, check boxes, a prompt or `on_key`, or from `view:focus()`, until the `close` action, a click elsewhere, or `view:blur()`; `view:focused()` says whether it has them.
 
 ### Callbacks
