@@ -24,6 +24,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>auto_reload_delay_ms</code> | integer | <code>200</code> | Milliseconds a changed file must stay unwritten before it reloads, so a file being written reloads once. |
 | <code>autoscroll_max_speed</code> | number | <code>20000</code> | Fastest autoscroll speed in pixels per second, however far the pointer is from the anchor; 0 or less removes the limit. |
 | <code>autoscroll_speed_factor</code> | number | <code>1</code> | Multiplier for autoscroll speed at every pointer distance from the anchor, up to autoscroll_max_speed; clamped to at least 0.01. |
+| <code>check_updates</code> | boolean | <code>false</code> | Check GitHub for a newer release as onon starts, at most once a day, and say so if there is one. Off by default, when onon only checks for :check-updates and :install-update. |
 | <code>completion_max_items</code> | integer | <code>10</code> | Maximum command-completion rows. |
 | <code>copy_on_select</code> | boolean | <code>true</code> | Copy selected text to the clipboard when the mouse selection is released. |
 | <code>dual_page</code> | boolean | <code>false</code> | Start in dual-page mode. |
@@ -576,7 +577,8 @@ On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Back
 |---|---|
 | <code>:jumps</code> | List the places of the jump list, to go to one |
 | <code>:back</code> | Jump back to the previous position, in this document or the one before it |
-| <code>:check-updates</code> | Check GitHub for a newer release and say how to upgrade |
+| <code>:check-updates</code> | Check GitHub for a newer release, and offer to update to it or say how to |
+| <code>:install-update</code> | Install the latest release and restart into it, where onon was downloaded for macOS or installed by its Windows installer |
 | <code>:colors normal&#124;alt</code> | Set color mode |
 | <code>:config</code> | Open the config file in a text editor, creating it if there is none |
 | <code>:copy</code> | Copy the selection |
