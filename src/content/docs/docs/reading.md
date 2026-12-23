@@ -40,7 +40,7 @@ Drag to select text, or press <kbd>v</kbd> for a cursor on the page. The keys th
 
 ## Highlights and notes
 
-With text selected, <kbd>i</kbd> lists the ways to annotate it: highlights in four colours, an underline, a strikeout and a note. Pick one by its number, or with <kbd>j</kbd>, <kbd>k</kbd> and <kbd>Enter</kbd>. The list opens on the one you picked last. <kbd>Esc</kbd> keeps a note you are writing and goes back to the page. <kbd>H</kbd> highlights straight away, in the last colour you used.
+With text selected, <kbd>i</kbd> lists the ways to annotate it: highlights in four colours, an underline, a strikeout and a note. Pick one by its number, or with <kbd>j</kbd>, <kbd>k</kbd> and <kbd>Enter</kbd>. The list opens on the one you picked last. <kbd>H</kbd> highlights straight away, in the last colour you used.
 
 `:annotate` does the same by name, in any of six colours or one written as `#74c0fc`:
 
@@ -62,6 +62,8 @@ onon.o.annotations = {
 <kbd>]</kbd> and <kbd>[</kbd> go to the next and previous annotation, and <kbd>g</kbd><kbd>a</kbd> lists them all with their notes. <kbd>i</kbd> changes the one the cursor or the pointer is on, or its note, and <kbd>x</kbd> deletes it; both work in the list too. A small mark shows where there is a note. Rest the pointer on it, or go to it with <kbd>]</kbd> or <kbd>[</kbd>, to read it.
 
 <kbd>g</kbd><kbd>n</kbd> adds a note: to the selected text, or with nothing selected, beside the cursor's line or wherever the pointer is, such as on a figure.
+
+You write a note in the status bar. <kbd>Enter</kbd> keeps it and <kbd>Esc</kbd> drops what you typed. <kbd>Shift</kbd>-<kbd>Enter</kbd> starts a new line, which moves the note into a box of its own. <kbd>Ctrl</kbd>-<kbd>g</kbd> opens it in your [text editor](/docs/configuration/#your-text-editor); each time you save there, the text comes back to onon, where <kbd>Enter</kbd> keeps it as before.
 
 <kbd>u</kbd> and <kbd>U</kbd> undo and redo. While there are unsaved edits the status bar can show `[+]`. <kbd>Ctrl</kbd>-<kbd>s</kbd> (Cmd-S on macOS) or `:w` saves them into the PDF, so other viewers see them, and `:w copy.pdf` saves a copy instead. With `onon.o.autosave = true` in your configuration, edits are saved as you make them.
 
