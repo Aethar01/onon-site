@@ -18,6 +18,20 @@ end)
 
 `onon.command` runs anything you could type after <kbd>:</kbd>. `onon.message` shows text in the status bar.
 
+## Asking for text
+
+`onon.prompt` asks a question in the status bar and calls you back with the answer, or with `nil` if the prompt is closed:
+
+```lua
+onon.bind("gp", function()
+  onon.prompt({ label = "Page" }, function(text)
+    if text then onon.page(tonumber(text)) end
+  end)
+end)
+```
+
+`text` fills in an answer to start from, `lines = true` takes more than one line, as a note does, and `secret = true` hides what is typed. Ask again from the callback to ask one thing after another. To put these prompts in a box, place `prompt` in the [`prompts` option](/docs/configuration/#menus-and-prompts).
+
 ## Reading the document
 
 `onon.document` describes the open document: `name`, `path`, `extension`, `page_count`, `size_bytes` and `exists`. It is set while `config.lua` loads, so settings can depend on the file:
