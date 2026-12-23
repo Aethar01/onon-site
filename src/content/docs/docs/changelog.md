@@ -6,6 +6,18 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
+## 0.15.1
+
+Released 2026-12-23. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.15.1)
+
+A small follow-up to [0.15.0](https://github.com/Aethar01/onon/releases/tag/0.15.0), which has what is new: selecting text and annotating from the keyboard, notes, an updater and lower memory use.
+
+- Keys that only do something in one mode are now bound for it alone. `w`, `b`, `e`, `^`, `$`, `{` and `}` are free in normal mode, and Tab, cut, paste and `Shift-Enter` are for insert mode.
+- `onon.bind` without a mode binds a key for the mode its action works in, so `onon.bind("W", onon.next_word)` is for visual mode.
+- `onon.unbind` without a mode frees the key in every mode. In 0.15.0 it left the key's visual and insert bindings.
+
+**Full Changelog**: https://github.com/Aethar01/onon/compare/0.15.0...0.15.1
+
 ## 0.15.0
 
 Released 2026-12-23. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.15.0)
