@@ -15,7 +15,7 @@ Colours, the interface font and the shape of panels all come from one table, `on
 
 ## More themes
 
-[onon-themes](https://github.com/Aethar01/onon-themes) holds seven more: `brutalist`, `gameboy`, `glass`, `manuscript`, `phosphor`, `synthwave` and `vampire`. Each one shows off a different part of the theme system. Clone it into your onon directory and link its `themes` directory beside it, and they appear in `:theme`:
+[onon-themes](https://github.com/Aethar01/onon-themes) holds eight more: `brutalist`, `forest-rain`, `gameboy`, `glass`, `manuscript`, `phosphor`, `synthwave` and `vampire`. Each one shows off a different part of the theme system. They need onon 0.15.0 or later. Clone it into your onon directory and link its `themes` directory beside it, and they appear in `:theme`:
 
 ```bash
 git clone https://github.com/Aethar01/onon-themes ~/.config/onon/onon-themes
@@ -69,7 +69,7 @@ Theme files are found beside `config.lua` first, then in these directories:
 
 ## Elements
 
-Past that, each element can be restyled. Each panel, menu row, status bar section and link hint, and the text fields, buttons and check boxes plugins draw, has its own fill, border, shadows, padding and shape. A shape is SVG path data or a Lua function, and an element's `draw` function can draw its box however it likes:
+Past that, each element can be restyled. Each panel, menu row, status bar section and link hint, the cursor and selected text on the page, the mark a note has, and the text fields, buttons and check boxes plugins draw, has its own fill, border, shadows, padding and shape. A shape is SVG path data or a Lua function, and an element's `draw` function can draw its box however it likes:
 
 ```lua
 onon.theme.elements = {
