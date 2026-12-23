@@ -81,6 +81,12 @@ onon https://example.com/paper.pdf
 onon me@host:papers/paper.pdf
 ```
 
+## Updates
+
+onon looks for a new release at most once a day, and the status bar says when there is one. With the app downloaded for macOS, or installed by the Windows installer, <kbd>g</kbd><kbd>u</kbd> or `:install-update` downloads it and restarts onon into it. If you installed onon with a package manager, it says what to run instead, such as `brew upgrade onon`. The portable zip and the Linux packages are updated by downloading them again.
+
+`:check-updates` looks straight away. To stop the daily check, put `onon.o.check_updates = false` in your [configuration](/docs/configuration/).
+
 ## The first keys
 
 | Key | Does |
@@ -103,7 +109,7 @@ Counts work the way they do in Vim: <kbd>1</kbd><kbd>0</kbd><kbd>j</kbd> scrolls
 
 ## Further
 
-- [Reading](/docs/reading/) covers search, links, marks, highlights and presentation mode.
+- [Reading](/docs/reading/) covers search, links, marks, highlights, notes and presentation mode.
 - [Remote documents](/docs/remote/) opens documents over the web, SSH and WebDAV.
 - [Configuration](/docs/configuration/) shows where `config.lua` lives and how to change keys and options.
 - [Themes](/docs/themes/) changes how onon looks, from one colour to every panel's shape.
