@@ -1,6 +1,6 @@
 ---
 title: "Reference"
-description: "Every option, command, Lua function, key and action in onon 0.15.0."
+description: "Every option, command, Lua function, key and action in onon 0.15.1."
 editUrl: false
 ---
 
@@ -457,7 +457,7 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>outline</code> | <code>o</code> |  |  |  | false |
 | <code>overview</code> | <code>O</code> |  |  |  | false |
 | <code>confirm</code> | <code>&lt;CR&gt;</code> |  |  |  | false |
-| <code>new_line</code> | <code>&lt;S-CR&gt;</code> |  |  |  | false |
+| <code>new_line</code> | <code>&lt;S-CR&gt;</code> (insert) |  |  |  | false |
 | <code>expand_prompt</code> |  |  |  |  | false |
 | <code>edit_in_editor</code> | <code>&lt;C-g&gt;</code> (insert) |  |  |  | false |
 | <code>zoom_in</code> | <code>+</code>, <code>=</code> | <code>&lt;D-=&gt;</code>, <code>&lt;D-S-=&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | <code>&lt;C-=&gt;</code>, <code>&lt;C-S-=&gt;</code>, <code>&lt;C-kPlus&gt;</code> | true |
@@ -477,13 +477,13 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>select_text</code> | <code>v</code> |  |  |  | false |
 | <code>select_lines</code> | <code>V</code> |  |  |  | false |
 | <code>select_block</code> | <code>&lt;C-v&gt;</code> (visual) |  |  |  | false |
-| <code>next_word</code> | <code>w</code> |  |  |  | true |
-| <code>prev_word</code> | <code>b</code> |  |  |  | true |
-| <code>word_end</code> | <code>e</code> |  |  |  | true |
+| <code>next_word</code> | <code>w</code> (visual) |  |  |  | true |
+| <code>prev_word</code> | <code>b</code> (visual) |  |  |  | true |
+| <code>word_end</code> | <code>e</code> (visual) |  |  |  | true |
 | <code>line_start</code> | <code>^</code>, <code>0</code> (visual) |  |  |  | false |
-| <code>line_end</code> | <code>$</code> |  |  |  | false |
-| <code>next_paragraph</code> | <code>}</code> |  |  |  | true |
-| <code>prev_paragraph</code> | <code>{</code> |  |  |  | true |
+| <code>line_end</code> | <code>$</code> (visual) |  |  |  | false |
+| <code>next_paragraph</code> | <code>}</code> (visual) |  |  |  | true |
+| <code>prev_paragraph</code> | <code>{</code> (visual) |  |  |  | true |
 | <code>swap_ends</code> | <code>o</code> (visual) |  |  |  | false |
 | <code>highlight_selection</code> | <code>H</code> |  |  |  | false |
 | <code>annotate</code> | <code>i</code> |  |  |  | false |
@@ -495,12 +495,12 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>redo</code> | <code>U</code> | <code>&lt;D-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | true |
 | <code>delete_annotation</code> | <code>x</code> |  |  |  | false |
 | <code>search_matches</code> | <code>gm</code> |  |  |  | false |
-| <code>show_completion</code> | <code>&lt;Tab&gt;</code> |  |  |  | false |
+| <code>show_completion</code> | <code>&lt;Tab&gt;</code> (insert) |  |  |  | false |
 | <code>next_completion</code> |  |  |  |  | false |
-| <code>prev_completion</code> | <code>&lt;S-Tab&gt;</code> |  |  |  | false |
+| <code>prev_completion</code> | <code>&lt;S-Tab&gt;</code> (insert) |  |  |  | false |
 | <code>copy</code> | <code>y</code>, <code>&lt;C-c&gt;</code> | <code>&lt;D-c&gt;</code> |  |  | false |
-| <code>cut</code> | <code>&lt;C-x&gt;</code> | <code>&lt;D-x&gt;</code> |  |  | false |
-| <code>paste</code> | <code>&lt;C-v&gt;</code> | <code>&lt;D-v&gt;</code> |  |  | false |
+| <code>cut</code> | <code>&lt;C-x&gt;</code> (insert) | <code>&lt;D-x&gt;</code> (insert) |  |  | false |
+| <code>paste</code> | <code>&lt;C-v&gt;</code> (insert) | <code>&lt;D-v&gt;</code> (insert) |  |  | false |
 | <code>close</code> | <code>&lt;Esc&gt;</code> |  |  |  | false |
 | <code>jump_forward</code> | <code>&lt;C-i&gt;</code> | <code>&lt;D-]&gt;</code>, <code>&lt;A-Right&gt;</code> | <code>&lt;A-Right&gt;</code> | <code>&lt;A-Right&gt;</code> | true |
 | <code>jump_backward</code> | <code>&lt;C-o&gt;</code> | <code>&lt;D-[&gt;</code>, <code>&lt;A-Left&gt;</code> | <code>&lt;A-Left&gt;</code> | <code>&lt;A-Left&gt;</code> | true |
@@ -527,7 +527,7 @@ Keys in a system's own column are bound there as well as the default keys.
 
 A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j`, so binding a sequence that begins with one is an error. `goto_page` goes to the page counted, as in `12g`, and does nothing without a count. `set_mark` and `jump_mark` take the next key as the mark's letter; after `jump_mark`, `'` or its own key again goes to the place before the last jump.
 
-`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection`, `annotate` and `close` actions move it or act on what it selected (marking the text goes back to the cursor, and `close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them have default keys that do something else without the cursor, [bound for visual mode](#modes): `0` is `line_start`, `o` is `swap_ends` and `<C-v>` is `select_block`. `annotate` lists the entries of the `annotations` option to mark the selection as one, `add_note` marks it with a note, as `:annotate note` does, and `highlight_selection` highlights it at once in the last colour used, as `:annotate highlight` does; bind a Lua callback that runs `onon.command("annotate underline")` or the like for a key of its own. With nothing selected, `annotate`, `highlight_selection` and `delete_annotation` change or delete the annotation the cursor is on, and `add_note` opens its note, or puts a new one beside the line where there is none, or without the cursor at the pointer; `next_annotation` and `prev_annotation` take the cursor to the next and previous, showing its note; without the cursor they act on the one under the pointer, and scroll to it.
+`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection`, `annotate` and `close` actions move it or act on what it selected (marking the text goes back to the cursor, and `close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Their keys are [bound for visual mode](#modes), so `0`, `o` and `<C-v>` do something else without the cursor. `annotate` lists the entries of the `annotations` option to mark the selection as one, `add_note` marks it with a note, as `:annotate note` does, and `highlight_selection` highlights it at once in the last colour used, as `:annotate highlight` does; bind a Lua callback that runs `onon.command("annotate underline")` or the like for a key of its own. With nothing selected, `annotate`, `highlight_selection` and `delete_annotation` change or delete the annotation the cursor is on, and `add_note` opens its note, or puts a new one beside the line where there is none, or without the cursor at the pointer; `next_annotation` and `prev_annotation` take the cursor to the next and previous, showing its note; without the cursor they act on the one under the pointer, and scroll to it.
 
 Printable keys are written as the character they type with the current keyboard layout, so on a US keyboard Shift+1 is `!`. Letters are case-sensitive: `J` is Shift+j, or j with Caps Lock on. On layouts without Latin letters, letter keys are read as their QWERTY letters. Write `<` as `<lt>`.
 
@@ -553,7 +553,7 @@ Other keys are written by name in angle brackets. Names are case-insensitive.
 
 ### Modes
 
-As in Vim, a binding can be for a mode: `onon.bind("o", onon.swap_ends, { mode = "v" })` has `o` go to the other end of the selection in visual mode, and leaves it for the outline elsewhere. `mode` is a mode's name or its first letter, or a list of them, as `{ "n", "v" }`. A binding made without one is for every mode, and one for the mode the keys are in is used in place of it. `onon.unbind("o", { mode = "v" })` takes only that one away. `:keybinds` shows the mode after the key, as `o (visual)`, and `onon.mode()` gives the current one.
+As in Vim, a binding can be for a mode: `onon.bind("o", onon.swap_ends, { mode = "v" })` has `o` go to the other end of the selection in visual mode, and leaves it for the outline elsewhere. `mode` is a mode's name or its first letter, or a list of them, as `{ "n", "v" }`. A binding for the mode the keys are in is used in place of one for every mode. Without `mode`, a binding is for every mode, unless its action does nothing outside one, as `next_word` does outside visual mode: then it is for that one, as [the default keys](#bindable-actions) of such actions are, which leaves the key free in the others. `onon.unbind("o", { mode = "v" })` takes only that binding away, and `onon.unbind("o")` all the key's. `:keybinds` shows the mode after the key, as `o (visual)`, and `onon.mode()` gives the current one.
 
 | Mode | Letter | While |
 |---|---|---|
@@ -1234,7 +1234,7 @@ Raises an error when there is no tab at index.
   - action: A bindable action such as onon.next_page, or a Lua callback.
   - opts: Optional table. `mode` is the mode the binding is for, `"n"`, `"v"`
     or `"i"` as in Vim, or a list of them; see [Modes](#modes). Left out, it
-    is for every mode.
+    is for every mode, or the one its action does anything in.
 
 **Returns**
 
@@ -1261,7 +1261,7 @@ Raises an error when the key, action or mode is invalid.
 
   - key: The key or key sequence to remove.
   - opts: Optional table. `mode` is the mode of the binding to remove, or a
-    list, as in `onon.bind`; without it, the one for every mode is.
+    list, as in `onon.bind`; without it, all the key's are.
 
 **Returns**
 

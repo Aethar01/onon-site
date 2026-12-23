@@ -6,6 +6,60 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
+## 0.15.0
+
+Released 2026-12-23. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.15.0)
+
+Select, highlight and write notes from the keyboard, with a lighter onon underneath and an updater built in.
+
+**Keys that changed**
+
+- `f` now follows links and `F` is fullscreen. They were the other way round.
+- Page turns no longer go in the jump list, so `Ctrl-O` goes back to where you jumped from.
+
+**Selecting text**
+
+- `v` puts a cursor on the page. Move it with the usual keys and `w`, `b`, `e`, `0`, `$`, `{` and `}`; press `v` again to select, `V` for lines or `Ctrl-V` for a block, such as a column of a table.
+- `v` also carries on from a selection made with the mouse, and `y` copies.
+- `Ctrl-D` and `Ctrl-U` scroll half a page.
+
+**Annotations and notes**
+
+- `i` marks the selection: highlight, underline, strike out, or with a note. `H` highlights at once, and `gn` adds a note anywhere on the page.
+- `ga` lists every annotation, `]` and `[` go between them, and `x` deletes one. They are saved in the PDF itself, so other readers show them.
+- `Shift-Enter` gives a note more lines in a box of its own, and `Ctrl-G` opens it in your editor, which the new `editor` option sets.
+- `onon.options.autosave = true` saves edits as you make them. Without it, `:w` saves.
+- The `annotations` option lists the kinds on offer. `annotation_colors` still works.
+
+**Updating**
+
+- `gu` installs the latest release and restarts into it, for the macOS app and the Windows installer. With a package manager, it tells you what to run.
+- onon looks for a new release at most once a day and says so. Set `onon.options.check_updates = false` to stop it.
+
+**Lighter**
+
+- Pages are kept in up to 256 MB rather than 512 MB, and memory is given back once you stop moving.
+- Drawing a frame, scrolling and selecting no longer allocate memory, and what a theme draws is kept rather than run again for every frame.
+- Searching is faster, using two threads and skipping pages that cannot match.
+
+**For configurations, plugins and themes**
+
+- Bindings can be for a mode, as in Vim: `onon.bind("<C-g>", onon.edit_in_editor, { mode = "i" })`. `:keybinds` shows and changes these too.
+- Keys that were fixed in the code, such as those for marks, are now ordinary bindings.
+- `onon.prompt` asks for text in onon's own prompt.
+- Lua can read, add, change and delete annotations.
+- Themes can draw the page's cursor, selected text and the mark of a note.
+- In a plugin's field of more than one line, `Enter` now submits if the plugin has `on_submit`, and `Shift-Enter` starts a new line.
+
+**Also**
+
+- Saving keeps a symlink and a file's permissions.
+- Every document named on the command line opens.
+- Linux packages come for 64-bit ARM too.
+- There is no Intel Mac build; 0.14.21 was the last with one.
+
+**Full Changelog**: https://github.com/Aethar01/onon/compare/0.14.22...0.15.0
+
 ## 0.14.22
 
 Released 2026-12-22. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.14.22)
