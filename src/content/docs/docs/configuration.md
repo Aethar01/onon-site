@@ -44,6 +44,24 @@ onon.o.smooth_scroll_dampening = 0.3
 
 At runtime, `:set` inspects and changes them: `:set scroll_step?` shows a value, `:set dual_page!` toggles a boolean, and `:set scroll_step=80` sets one. `:set` on its own lists every option with its value: <kbd>Enter</kbd> on a boolean switches it, and on any other puts `:set name=value` in the prompt to change. The [reference](/docs/reference/#configuration-options) lists every option with its type and default.
 
+## Your text editor
+
+`:config`, and <kbd>Ctrl</kbd>-<kbd>g</kbd> while you type a note, open your system's text editor. `onon.o.editor` names another, with `{file}` where the file goes:
+
+```lua
+onon.o.editor = "code --wait {file}"
+```
+
+An editor that runs in a terminal needs the terminal's command too:
+
+```lua
+-- Linux
+onon.o.editor = "ghostty -e nvim {file}"
+-- macOS
+onon.o.editor =
+  "open -na Ghostty --args -e /opt/homebrew/bin/nvim {file}"
+```
+
 ## Menus and prompts
 
 `onon.o.menus` places onon's own menus, by name. Each takes an `anchor`, such as `left`, `top_right` or `center`, and a `width` and `height`, the most of the window it may take, in logical pixels or a percentage:
