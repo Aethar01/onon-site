@@ -99,9 +99,31 @@ onon.bind_mouse("middle_down", onon.pan)
 onon.bind_mouse("<C-wheel-up>", onon.zoom_in)
 ```
 
-Keys in angle brackets use the names in the [reference](/docs/reference/#key-and-mouse-names): `<CR>`, `<Esc>`, `<Space>`, `<PgDn>`, `<F1>`, `<C-a>` for Control, `<A-x>` for Alt, `<D-s>` for Cmd on macOS and `<S-Tab>` for Shift. `onon.unbind` and `onon.unbind_mouse` remove a binding. Sequences that start with a digit, `'` or `"` are taken by counts and marks.
+Keys in angle brackets use the names in the [reference](/docs/reference/#key-and-mouse-names): `<CR>`, `<Esc>`, `<Space>`, `<PgDn>`, `<F1>`, `<C-a>` for Control, `<A-x>` for Alt, `<D-s>` for Cmd on macOS and `<S-Tab>` for Shift. `onon.unbind` and `onon.unbind_mouse` remove a binding. A sequence can't start with a digit from 1 to 9, which starts a count.
 
-`:keybinds` edits bindings inside onon. It lists every action with its keys. <kbd>Enter</kbd> on an action lists its keys: <kbd>Enter</kbd> on a key captures a new one in its place, <kbd>Delete</kbd> unbinds it, and Add a key… binds another. Bindings changed there are kept in the session database and applied before `config.lua`, so where the two disagree, `config.lua` wins.
+### Modes
+
+As in Vim, a binding can be for one mode, and the same key can do something else in the others:
+
+```lua
+onon.bind("Y", function()
+  onon.command("annotate underline")
+end, { mode = "v" })
+onon.bind("<C-e>", onon.edit_in_editor, { mode = "i" })
+onon.unbind("o", { mode = "v" })
+```
+
+| Mode | | While |
+|---|---|---|
+| Normal | `n` | You are reading, or in a menu |
+| Visual | `v` | The cursor is on the page, selecting or not |
+| Insert | `i` | You are typing, in a prompt, a search or a field |
+
+`mode` can be a list too, such as `{ "n", "v" }`. Without it, a binding is for every mode, unless its action only works in one: `onon.bind("W", onon.next_word)` is for visual mode, and leaves `W` free elsewhere. `onon.unbind` without a mode removes the key from all of them. In insert mode, only a key that types nothing can be bound, such as `<C-e>` or `<F2>`.
+
+### Changing keys inside onon
+
+`:keybinds` edits bindings inside onon. It lists every action with its keys. <kbd>Enter</kbd> on an action lists its keys: <kbd>Enter</kbd> on a key captures a new one in its place, <kbd>Delete</kbd> unbinds it, and Add a key… binds another. A key for one mode has the mode after it, as in `o (visual)`. Bindings changed there are kept in the session database and applied before `config.lua`, so where the two disagree, `config.lua` wins.
 
 ## Commands
 
