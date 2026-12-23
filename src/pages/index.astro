@@ -174,9 +174,9 @@ const themeCss = Object.entries(themes)
 				<article class="feature">
 					<h2>Where you left off</h2>
 					<p>
-						Each window holds one document, at its own place and zoom. Close it, come back a week later, and
-						it opens on the same line, with your marks and highlights where you put them. It reads EPUB, comic
-						book archives and images as well.
+						Each document keeps its own place and zoom. Close it, come back a week later, and it opens on the
+						same line, with your marks, highlights and notes where you put them. It reads EPUB, comic book
+						archives and images as well.
 					</p>
 				</article>
 				<span class="folio" aria-hidden="true">1</span>
@@ -194,7 +194,7 @@ const themeCss = Object.entries(themes)
 onon.o.dual_page = <span class="k">true</span>
 <span class="theme-line" data-theme-line>onon.theme = <span class="s" data-theme-name>"moss"</span></span>
 onon.theme.font = {'{'} family = <span class="s">"Iosevka"</span>, size = <span class="n">15</span> {'}'}
-onon.bind(<span class="s">"&lt;C-d&gt;"</span>, onon.next_page)
+onon.bind(<span class="s">"&lt;C-j&gt;"</span>, onon.next_tab)
 onon.bind(<span class="s">"r"</span>, <span class="k">function</span>()
   onon.rotation(onon.rotation() + <span class="n">90</span>)
 <span class="k">end</span>)</code></pre>
@@ -281,7 +281,7 @@ onon.bind(<span class="s">"r"</span>, <span class="k">function</span>()
 	const swatches = [...document.querySelectorAll<HTMLButtonElement>('[data-set-theme]')];
 	const names = swatches.map((b) => b.dataset.setTheme!);
 
-	const idle = 'j k scroll   J K page   / search   F follow link   :theme';
+	const idle = 'j k scroll   J K page   / search   f follow link   :theme';
 	let msgTimer = 0;
 	function say(text: string) {
 		msg.textContent = text;
