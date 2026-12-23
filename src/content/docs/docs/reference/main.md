@@ -18,13 +18,15 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>alt_colors_keep_images</code> | boolean | <code>true</code> | Keep raster images in their own colors in alternate-color mode. |
 | <code>anchor_position</code> | string | <code>&#34;center&#34;</code> | Where the page stays when the window is resized or the zoom fits it again: center, top, or bottom. An end of the document in view stays in view as the window is resized. Bars and docked views shown or hidden leave the page where it is instead, moving it only to keep an end of the document in view. |
 | <code>animation_frame_ms</code> | integer | <code>0</code> | Animation timestep in milliseconds; 0 follows the display's refresh rate. |
-| <code>annotation_colors</code> | table | <code>{&#34;#ffe066&#34;, &#34;#8ce99a&#34;, &#34;#74c0fc&#34;, &#34;#ffa8a8&#34;}</code> | Highlight colours offered by the highlight picker, as #RRGGBB. |
+| <code>annotation_colors</code> | table | <code>{&#34;yellow&#34;, &#34;green&#34;, &#34;blue&#34;, &#34;red&#34;}</code> | Deprecated; use annotations. The colours of its highlights, each of which becomes one. |
+| <code>annotations</code> | table | <code>{{ name = &#34;Yellow highlight&#34;, style = &#34;highlight&#34;, color = &#34;yellow&#34; }, { name = &#34;Green highlight&#34;, style = &#34;highlight&#34;, color = &#34;green&#34; }, { name = &#34;Blue highlight&#34;, style = &#34;highlight&#34;, color = &#34;blue&#34; }, { name = &#34;Red highlight&#34;, style = &#34;highlight&#34;, color = &#34;red&#34; }, { name = &#34;Underline&#34;, style = &#34;underline&#34;, color = &#34;blue&#34; }, { name = &#34;Strike out&#34;, style = &#34;strikeout&#34;, color = &#34;red&#34; }, { name = &#34;Note&#34;, style = &#34;highlight&#34;, color = &#34;yellow&#34;, note = true }}</code> | What annotate offers, in order: each has a name, which :annotate takes too, a style (highlight, underline or strikeout; highlight unless given), a color (#RRGGBB or yellow, green, blue, red, orange, purple) and note, true to open a note on what it marks. |
 | <code>anti_aliasing</code> | integer | <code>8</code> | MuPDF antialiasing level from 0 through 8. |
 | <code>auto_reload</code> | boolean | <code>true</code> | Reload the document when its file changes on disk. |
 | <code>auto_reload_delay_ms</code> | integer | <code>200</code> | Milliseconds a changed file must stay unwritten before it reloads, so a file being written reloads once. |
+| <code>autosave</code> | boolean | <code>false</code> | Save annotations and form values into the PDF as they are made, rather than on :write. A remote document is still saved only by :write. |
 | <code>autoscroll_max_speed</code> | number | <code>20000</code> | Fastest autoscroll speed in pixels per second, however far the pointer is from the anchor; 0 or less removes the limit. |
 | <code>autoscroll_speed_factor</code> | number | <code>1</code> | Multiplier for autoscroll speed at every pointer distance from the anchor, up to autoscroll_max_speed; clamped to at least 0.01. |
-| <code>check_updates</code> | boolean | <code>false</code> | Check GitHub for a newer release as onon starts, at most once a day, and say so if there is one. Off by default, when onon only checks for :check-updates and :install-update. |
+| <code>check_updates</code> | boolean | <code>true</code> | Check GitHub for a newer release as onon starts, at most once a day, and say so if there is one. With this off, onon only checks when asked to, as by :check-updates and :install-update. |
 | <code>completion_max_items</code> | integer | <code>10</code> | Maximum command-completion rows. |
 | <code>copy_on_select</code> | boolean | <code>true</code> | Copy selected text to the clipboard when the mouse selection is released. |
 | <code>dual_page</code> | boolean | <code>false</code> | Start in dual-page mode. |
@@ -35,15 +37,16 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>invert_scroll</code> | table | <code>{ mouse = false, trackpad = false }</code> | Invert horizontal and vertical wheel scrolling for selected inputs; true or false sets both, and a table updates only the mouse and trackpad fields it names. |
 | <code>jump_list_max</code> | integer | <code>100</code> | Maximum places a jump list keeps, the oldest dropped first; 0 keeps them all. |
 | <code>link_preview</code> | boolean | <code>true</code> | Preview the destination of an internal link after hovering it briefly. |
-| <code>link_preview_delay_ms</code> | integer | <code>400</code> | Milliseconds to hover an internal link before its preview appears. |
+| <code>link_preview_delay_ms</code> | integer | <code>400</code> | Milliseconds to hover an internal link, or an annotation with a note, before its preview appears. |
 | <code>link_schemes</code> | table | <code>{&#34;http&#34;, &#34;https&#34;, &#34;mailto&#34;}</code> | URI schemes that document links may open externally; other links only show their target. |
 | <code>loading_indicator</code> | boolean | <code>true</code> | Animate a loading indicator on pages still rendering for the first time. |
 | <code>max_zoom</code> | number | <code>8</code> | Maximum manual zoom scale. |
-| <code>menus</code> | table | <code>{}</code> | Where onon's own menus sit, by name, such as { outline = { anchor = "left", width = "40%" } }: each takes width and height, the most of the window it takes, in logical pixels or a percentage, and anchor, as views do, or beside, for a menu opened over another, beside the row it was opened from, as keybind_keys and printers are unless set. Menus: annotation, choice, colors, help, jumps, keybind_keys, keybinds, matches, options, outline, print, printers, recent, tabs, themes. |
+| <code>menus</code> | table | <code>{}</code> | Where onon's own menus sit, by name, such as { outline = { anchor = "left", width = "40%" } }: each takes width and height, the most of the window it takes, in logical pixels or a percentage, and anchor, as views do, or beside, for a menu opened over another, beside the row it was opened from, as keybind_keys and printers are unless set. Menus: annotation, annotations, choice, colors, help, jumps, keybind_keys, keybinds, matches, options, outline, print, printers, recent, tabs, themes. |
 | <code>min_zoom</code> | number | <code>0.5</code> | Minimum manual zoom scale. |
 | <code>mouse_text_select</code> | boolean | <code>true</code> | Enable text selection with the left mouse button. |
 | <code>mupdf_store_mb</code> | integer | <code>256</code> | MuPDF cache for fonts and decoded images in MiB, cut to a quarter once the view has been still for ten seconds; applies to newly opened documents. |
 | <code>native_tabs</code> | boolean | <code>false</code> | On macOS, use the system's window tabs, as other Mac apps do, with Merge All Windows and the tab bar's +, whatever the tab_bar options say; by default onon draws its own tab bar, as on other systems. Restart onon for a change to take effect. |
+| <code>note_preview</code> | boolean | <code>true</code> | Show an annotation's note after hovering it briefly, and on going to it. |
 | <code>open_documents</code> | string | <code>&#34;tab&#34;</code> | Where a document the system sends a running onon, such as from Finder or `open`, or one dropped on the window, opens: tab, in a new tab; window, in a new window; or replace, in place of the document shown. A window with no document takes it whichever is set. Of several documents named on the command line, the first is shown and the rest open in tabs beside it, or with window in windows of their own. |
 | <code>open_in_new_window</code> | boolean | <code>false</code> | Deprecated; use open_documents, true being "window" and false "replace". |
 | <code>outline_height_percent</code> | integer | <code>80</code> | Outline overlay height as a percentage of the window. |
@@ -52,7 +55,7 @@ Assign options with `onon.options.<name> = <value>` in Lua or `:set <name>=<valu
 | <code>overview_gap</code> | integer | <code>16</code> | Gap in pixels between the page overview's cells. |
 | <code>overview_max_columns</code> | integer | <code>12</code> | Most columns the page overview shows, whether fitted to the window or set with zoom_out. |
 | <code>overview_thumb_width</code> | integer | <code>220</code> | Width in pixels the page overview aims to show each page at, which sets how many columns fit. |
-| <code>page_cache_memory_mb</code> | integer | <code>512</code> | Maximum memory in MiB for cached page renders, cut to a quarter once the view has been still for ten seconds; 0 disables the limit. |
+| <code>page_cache_memory_mb</code> | integer | <code>256</code> | Maximum memory in MiB for cached page renders, cut to a quarter once the view has been still for ten seconds; 0 disables the limit. |
 | <code>page_cache_size</code> | integer | <code>0</code> | Deprecated and ignored; the cache is bounded by page_cache_memory_mb. |
 | <code>page_gap</code> | integer | <code>0</code> | Vertical gap between pages; aliases page_gap_vertical. |
 | <code>page_gap_horizontal</code> | integer | <code>0</code> | Horizontal gap between pages in a spread. |
@@ -311,6 +314,9 @@ Every element starts from `shape = "rect", radius = 0, fill = "none", border = {
 | <code>tab_hover</code> | A tab under the pointer, other than the tab shown, fading in and out as motion's hover says. Starts from <code>tab</code>. | shape, radius, fill, border, shadow, opacity, shader, draw, text, secondary, bold, padding | <code>fill = &#34;foreground/6&#34;, secondary = &#34;accent&#34;, padding = { 4, 14 }</code> |
 | <code>loader</code> | The drops bouncing on a page still rendering; its box is the page. | fill, opacity, draw | <code>fill = &#34;muted&#34;</code> |
 | <code>autoscroll_marker</code> | The marker where autoscroll started: its fill, its outline as its border, and its width. | fill, border, opacity, width, draw | <code>fill = &#34;#fafafad7&#34;, border = { width = 1.2, color = &#34;#282828e6&#34; }, width = 32</code> |
+| <code>note_mark</code> | The mark where a page has a note, and, smaller, at the end of text marked with one. Its width, which is its height too, is in points of the page, so it grows with the page. | shape, radius, fill, border, shadow, opacity, shader, draw, width | <code>shape = &#34;M20%,0 L80%,0 Q100%,0 100%,20% L100%,58% Q100%,78% 80%,78% L50%,78% L22%,100% L22%,78% L20%,78% Q0,78% 0,58% L0,20% Q0,0 20%,0 Z&#34;, fill = &#34;accent&#34;, width = 10</code> |
+| <code>page_cursor</code> | The cursor on the page, over the character it is on, which shows through it. | shape, radius, fill, border, shadow, opacity, shader, draw | <code>fill = &#34;accent/63&#34;</code> |
+| <code>page_selection</code> | Selected text on the page, its lines joined into one shape. Its fill is multiplied into light pages and added to dark ones, so the text stays sharp. Its corners share one radius, its border goes all round, and its left and top padding set both sides of it off the text. Text at a slant takes the fill alone. | radius, fill, border, opacity, shader, padding | <code>fill = &#34;selection&#34;</code> |
 | <code>page</code> | Each page of the document, its fill showing until the page renders. Pages turned other than by quarter turns are drawn plain. | shape, radius, fill, border, shadow | <code>fill = &#34;page&#34;, shadow = &#34;0 2 1 0 shadow&#34;</code> |
 
 #### Shapes
@@ -364,7 +370,7 @@ onon.theme.elements.panel = { shader = "frost.glsl", fill = "panel/40" }
 | <code>iScale</code> | float | Pixels to the logical pixel, for sizes that keep to the display's density. |
 | <code>iRadius</code> | vec4 | The box's corner radii in pixels, clockwise from the top left. |
 | <code>iAlt</code> | float | 1 when alternate colours are on, otherwise 0. |
-| <code>iShape(coord)</code> | float | How far coord is from the edge of the element's shape in pixels, negative inside it, for a rect or pill. |
+| <code>iShape(coord)</code> | float | How far coord is from the edge of the element's shape in pixels, negative inside it, for a rect or pill. For page_selection it is from the edge of the joined lines, up to 24 logical pixels in. |
 
 The alpha the shader gives is how much of it shows, and the element's `opacity` applies to it. Shaders are experimental, and run only with `onon.options.shaders = true`, read when onon starts; until then, choosing a theme with shaders with `:theme` says they are off. They run on SDL's GPU renderer, which `renderer = "auto"` uses where it can start once shaders are on; other renderers draw the element without its shader, so give it a `fill` that stands on its own. A theme can read `onon.options.shaders` to style itself for either, as a translucent fill over its shader with them on and a solid one without:
 
@@ -456,6 +462,7 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>fit_height</code> | <code>S</code> |  |  |  | false |
 | <code>reload_config</code> | <code>&lt;C-S-r&gt;</code> | <code>&lt;D-S-r&gt;</code> |  |  | false |
 | <code>open_config</code> |  | <code>&lt;D-,&gt;</code> |  |  | false |
+| <code>install_update</code> | <code>gu</code> |  |  |  | false |
 | <code>rotate_cw</code> | <code>r</code> |  |  |  | true |
 | <code>rotate_ccw</code> | <code>R</code> |  |  |  | true |
 | <code>goto_page</code> | <code>g</code> |  |  |  | false |
@@ -473,6 +480,11 @@ Keys in a system's own column are bound there as well as the default keys.
 | <code>prev_paragraph</code> | <code>{</code> |  |  |  | true |
 | <code>swap_ends</code> |  |  |  |  | false |
 | <code>highlight_selection</code> | <code>H</code> |  |  |  | false |
+| <code>annotate</code> | <code>i</code> |  |  |  | false |
+| <code>add_note</code> | <code>gn</code> |  |  |  | false |
+| <code>annotations</code> | <code>ga</code> |  |  |  | false |
+| <code>next_annotation</code> | <code>]</code> |  |  |  | true |
+| <code>prev_annotation</code> | <code>[</code> |  |  |  | true |
 | <code>undo</code> | <code>u</code> | <code>&lt;D-z&gt;</code> | <code>&lt;C-z&gt;</code> | <code>&lt;C-z&gt;</code> | true |
 | <code>redo</code> | <code>U</code> | <code>&lt;D-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | <code>&lt;C-y&gt;</code>, <code>&lt;C-S-z&gt;</code> | true |
 | <code>delete_annotation</code> | <code>x</code> |  |  |  | false |
@@ -509,7 +521,7 @@ Keys in a system's own column are bound there as well as the default keys.
 
 A sequence is one or more keys written one after another, such as `gg`, `g?` or `<C-w>j`. Each key must follow the one before within `sequence_timeout_ms`. Digits 1 to 9 start a count, as in `5j`, so binding a sequence that begins with one is an error. `goto_page` goes to the page counted, as in `12g`, and does nothing without a count. `set_mark` and `jump_mark` take the next key as the mark's letter; after `jump_mark`, `'` or its own key again goes to the place before the last jump.
 
-`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection` and `close` actions move it or act on what it selected (`close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them share the keys of actions with no use in text: while the cursor is there, a key bound to `reset_zoom` (`0`) is `line_start`, one bound to `outline` (`o`) is `swap_ends`, and one bound to `paste` (`<C-v>`) is `select_block`.
+`select_text` puts a cursor on the page, at the current search match or where `select_text_start` says, and once it is there starts selecting from it, or stops; after selecting with the mouse, it goes on from that selection instead, with the cursor at the end the mouse was let go at; `select_lines` selects whole lines, and `select_block` the text in the rectangle between the two ends, on one page, which copies as a line for each row with a tab between columns. While the cursor is there, the scrolling, page, search, `copy`, `highlight_selection`, `annotate` and `close` actions move it or act on what it selected (marking the text goes back to the cursor, and `close` stops selecting, then takes the cursor away), whatever keys they are bound to, and it has actions of its own, which do nothing without it: `next_word`, `prev_word` and `word_end`, `line_start` and `line_end`, `next_paragraph` and `prev_paragraph`, and `swap_ends`, which takes it to the other end of the selection. Three of them share the keys of actions with no use in text: while the cursor is there, a key bound to `reset_zoom` (`0`) is `line_start`, one bound to `outline` (`o`) is `swap_ends`, and one bound to `paste` (`<C-v>`) is `select_block`. `annotate` lists the entries of the `annotations` option to mark the selection as one, `add_note` marks it with a note, as `:annotate note` does, and `highlight_selection` highlights it at once in the last colour used, as `:annotate highlight` does; bind a Lua callback that runs `onon.command("annotate underline")` or the like for a key of its own. With nothing selected, `annotate`, `highlight_selection` and `delete_annotation` change or delete the annotation the cursor is on, and `add_note` opens its note, or puts a new one beside the line where there is none, or without the cursor at the pointer; `next_annotation` and `prev_annotation` take the cursor to the next and previous, showing its note; without the cursor they act on the one under the pointer, and scroll to it.
 
 Printable keys are written as the character they type with the current keyboard layout, so on a US keyboard Shift+1 is `!`. Letters are case-sensitive: `J` is Shift+j, or j with Caps Lock on. On layouts without Latin letters, letter keys are read as their QWERTY letters. Write `<` as `<lt>`.
 
@@ -576,6 +588,7 @@ On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Back
 | Command | Description |
 |---|---|
 | <code>:jumps</code> | List the places of the jump list, to go to one |
+| <code>:annotate [NAME&#124;highlight&#124;underline&#124;strikeout&#124;note] [COLOR]</code> | Mark the selection, or change the annotation there, as one of the annotations option's or in a style and colour; alone, list them |
 | <code>:back</code> | Jump back to the previous position, in this document or the one before it |
 | <code>:check-updates</code> | Check GitHub for a newer release, and offer to update to it or say how to |
 | <code>:install-update</code> | Install the latest release and restart into it, where onon was downloaded for macOS or installed by its Windows installer |
@@ -588,7 +601,7 @@ On macOS, prompts also edit as Mac text fields do: Option with Left, Right, Back
 | <code>:forward</code> | Jump forward again after :back |
 | <code>:fullscreen [on&#124;off]</code> | Toggle or set fullscreen |
 | <code>:help</code> | Show commands, key bindings, search modifiers and options |
-| <code>:highlight</code> | Highlight the selection in the last colour used |
+| <code>:highlight [COLOR]</code> | Highlight the selection, in the last colour used unless given; the same as :annotate highlight |
 | <code>:hints</code> | Label links on screen to follow one by typing its hint |
 | <code>:keybinds</code> | Toggle the keybinds menu |
 | <code>:options</code> | Toggle the options menu |
@@ -1603,6 +1616,10 @@ These read the open document. The [Document](#document) table's fields are refre
 | <code>onon.document.outline()</code> | [Outline entry](#outline-entry)[] | Return the outline as a tree, each entry holding the entries under it in `children`. |
 | <code>onon.document.page_info(page)</code> | [Page info](#page-info) | Return a 1-based page's label and size. Sizes are unrotated PDF points; an out-of-range page raises an error. |
 | <code>onon.document.selection()</code> | [Selection](#selection) | Return the current selection: its text and where it is on each page. `pages` is empty when nothing is selected. |
+| <code>onon.document.annotations([page])</code> | [Annotation](#annotation)[] | Return a 1-based page's annotations, or without one every page's, in the order they come down each page. Links and form fields are not included, and a document that is not a PDF has none. The text they mark is read the first time it is asked for, so in a long document with many of them the first call takes a moment. |
+| <code>onon.document.add_annotation(spec)</code> | integer | Add an annotation from an [Annotation spec](#annotation-spec) and return its ID. This, `edit_annotation` and `delete_annotation` each make one edit, which `undo` undoes and `:write` saves. They raise an error when the document is not a PDF. |
+| <code>onon.document.edit_annotation(page, id, changes)</code> | none | Change the annotation with an ID on a 1-based page: `changes` is a table of those of `type`, `color` and `note` to change, as in an [Annotation spec](#annotation-spec). An empty `note` takes it off, and only one that marks text can be given a `type`, `highlight`, `underline` or `strikeout`. |
+| <code>onon.document.delete_annotation(page, id)</code> | none | Delete the annotation with an ID on a 1-based page. |
 | <code>plugin.document:page_text(page, callback)</code> | [Handle](#handle) | Extract a page's text asynchronously, calling `callback` with a [Page text result](#page-text-result). |
 | <code>plugin.document:page_links(page, callback)</code> | [Handle](#handle) | Read a page's links asynchronously, calling `callback` with a [Page links result](#page-links-result). |
 
@@ -1751,6 +1768,37 @@ Every field is a string, empty when the document does not give it.
 |---|---|---|
 | <code>page</code> | integer | The 1-based page. |
 | <code>quads</code> | [Rectangle](#rectangle)[] | The bounding rectangle of each piece of the selection on it. |
+
+#### Annotation
+
+**Source:** `onon.document.annotations()`
+
+| Field | Type | Description |
+|---|---|---|
+| <code>id</code> | integer | Its ID, for `edit_annotation` and `delete_annotation`. It stays the same as other annotations change, except for the few PDFs that write annotations into the page itself, where it is negative. |
+| <code>page</code> | integer | The 1-based page it is on. |
+| <code>type</code> | string | `highlight`, `underline`, `strikeout` or `note`, or for one onon does not add its PDF type in lower case, such as `ink`. |
+| <code>text</code> | string | The text it marks, on one line; empty when it marks none. |
+| <code>note</code> | string | Its note, or empty. |
+| <code>author</code> | string | Who made it, when it says; else empty. |
+| <code>color</code> | string or nil | Its colour as `#rrggbb`, when it has one. |
+| <code>bounds</code> | [Rectangle](#rectangle) | Its area on the page. |
+| <code>quads</code> | [Rectangle](#rectangle)[] | The bounding rectangle of each piece of text it marks. |
+| <code>modified</code> | integer or nil | When it last changed, in Unix seconds, when it says. |
+
+#### Annotation spec
+
+**Source:** `onon.document.add_annotation()`
+
+The text selected can be marked with the `page` and `quads` of each of `onon.document.selection().pages`.
+
+| Field | Type | Description |
+|---|---|---|
+| <code>page</code> | integer | The 1-based page to add it to. |
+| <code>quads</code> | [Rectangle](#rectangle)[] | The areas to mark. A `note` is put at the first. |
+| <code>type</code> | string | `highlight`, `underline`, `strikeout` or `note`, an icon that marks no text; `highlight` unless given. |
+| <code>color</code> | string | Its colour, as `#rrggbb` or by name, as the `annotations` option has it; the last one used for its type unless given. |
+| <code>note</code> | string | Its note, which may have several lines. |
 
 #### Page link
 
@@ -2004,7 +2052,7 @@ A `plugin:job` result. `success` needs the process to exit with 0, in time.
 
 **Source:** `onon.load_document()`
 
-A document `onon.load_document` loaded without a tab, to read or draw a file other than the one shown. It is not in the tabs, the recent files or the session. At most 8 are open at once: opening another closes the one used least recently. They close when the configuration reloads. `metadata`, `outline` and `page_info` raise an error unless it is open.
+A document `onon.load_document` loaded without a tab, to read or draw a file other than the one shown. It is not in the tabs, the recent files or the session. At most 8 are open at once: opening another closes the one used least recently. They close when the configuration reloads. `metadata`, `outline`, `page_info` and `annotations` raise an error unless it is open.
 
 | Field | Type | Description |
 |---|---|---|
@@ -2015,6 +2063,7 @@ A document `onon.load_document` loaded without a tab, to read or draw a file oth
 | <code>metadata()</code> | function | Returns its [Document metadata](#document-metadata), as `onon.document.metadata()` does the shown document's. |
 | <code>outline()</code> | function | Returns its outline, a list of [Outline entry](#outline-entry) tables. |
 | <code>page_info(page)</code> | function | Returns [Page info](#page-info) for a 1-based page. |
+| <code>annotations([page])</code> | function | Returns its annotations, a list of [Annotation](#annotation) tables, as `onon.document.annotations` does. |
 | <code>page_text(page, callback)</code> | function | Reads a page's text asynchronously, as `plugin.document:page_text` does. Returns a [Handle](#handle). |
 | <code>page_links(page, callback)</code> | function | Reads a page's links asynchronously, as `plugin.document:page_links` does. Returns a [Handle](#handle). |
 | <code>prepare_page(page, width [, callback])</code> | function | Renders a 1-based page ahead of drawing it, as sharp as `canvas:document_page` draws it `width` logical pixels wide in this window, so that it is there the first time it is drawn rather than the page's colour. The callback, if given, is called with a [Page prepared result](#page-prepared-result) once it is rendered, straight away if it already is. With a callback, returns a [Handle](#handle). |
@@ -2116,6 +2165,16 @@ What `plugin:on(event, callback)` and `onon.config:on(event, callback)` give the
 | <code>active</code> | boolean | Whether text is selected. |
 | <code>text</code> | string | The selected text. |
 | <code>pages</code> | integer[] | The 1-based pages the selection covers, in order. [`onon.document.selection()`](#selection) gives where on them. |
+
+### Annotations event
+
+**Source:** `annotations_changed` callback
+
+`annotations_changed`, when an annotation is added, edited or deleted, or that is undone or redone.
+
+| Field | Type | Description |
+|---|---|---|
+| <code>page</code> | integer | The 1-based page it was on. [`onon.document.annotations(page)`](#annotation) gives what is on it now. |
 
 ### Page event
 
@@ -2420,7 +2479,7 @@ Each plugin has an isolated local-module cache and search root. It may require a
 
 A successful `:reload-config` replaces the Lua state and cancels all handles and jobs from the old generation without invoking their callbacks. If reload fails, the previous state and its operations remain active. A failed plugin load rolls back that plugin and cancels work it started. Viewer shutdown emits `shutdown` before runtime close; close then cancels remaining operations and jobs. Storage is keyed by plugin ID in the session database and survives reloads and application restarts.
 
-Supported events are `app_ready`, `document_open_pre`, `document_opened`, `document_close_pre`, `document_closed`, `document_reloaded`, `config_reloaded`, `mouse_button_pre`, `mouse_button`, `selection_changed`, `page_changed`, `zoom_changed`, `option_changed`, `tab_changed`, `tab_list_changed`, and `shutdown`. Each callback is given a table, listed in [Events](#events). `page_changed` and `zoom_changed` are emitted once per frame with the settled value, so a continuous gesture reports where it came to rest. Event callbacks run in subscription order within each plugin; returning true marks an event consumed where the host supports consumption but does not stop later callbacks.
+Supported events are `app_ready`, `document_open_pre`, `document_opened`, `document_close_pre`, `document_closed`, `document_reloaded`, `config_reloaded`, `mouse_button_pre`, `mouse_button`, `selection_changed`, `annotations_changed`, `page_changed`, `zoom_changed`, `option_changed`, `tab_changed`, `tab_list_changed`, and `shutdown`. Each callback is given a table, listed in [Events](#events). `page_changed` and `zoom_changed` are emitted once per frame with the settled value, so a continuous gesture reports where it came to rest. Event callbacks run in subscription order within each plugin; returning true marks an event consumed where the host supports consumption but does not stop later callbacks.
 
 Plugins are found in every one of the platform plugin directories, and rescanned by `:reload-config`: on Linux `/usr/lib/onon/plugins`, `$XDG_DATA_HOME/onon/plugins` (or `~/.local/share/onon/plugins`), `$XDG_CONFIG_HOME/onon/plugins`, `~/.config/onon/plugins` and each `$XDG_CONFIG_DIRS/onon/plugins`; on macOS `~/Library/Application Support/onon/plugins` and `~/.config/onon/plugins`; on Windows `%LOCALAPPDATA%\onon\plugins` and `%APPDATA%\onon\plugins`. Where two have a plugin with the same id, the first wins. Disable plugin discovery with `--no-plugins`, or start from built-in defaults with `--no-config`, which also skips the generated settings file.
 
