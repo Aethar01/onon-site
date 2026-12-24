@@ -7,6 +7,11 @@
       "url": "https://github.com/Aethar01/onon/releases/download/0.15.1/onon-0.15.1-darwin-arm64.dmg",
       "size": 61603305
     },
+    "linux_arm64_appimage": {
+      "name": "onon-0.15.1-linux-aarch64.AppImage",
+      "url": "https://github.com/Aethar01/onon/releases/download/0.15.1/onon-0.15.1-linux-aarch64.AppImage",
+      "size": 47753736
+    },
     "linux_appimage": {
       "name": "onon-0.15.1-linux-x86_64.AppImage",
       "url": "https://github.com/Aethar01/onon/releases/download/0.15.1/onon-0.15.1-linux-x86_64.AppImage",

@@ -1,6 +1,6 @@
 ---
 title: "Reference"
-description: "Every option, command, Lua function, key and action in onon 0.15.1."
+description: "Every option, command, Lua function, key and action in onon 0.15.2."
 editUrl: false
 ---
 
