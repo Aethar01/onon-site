@@ -6,6 +6,14 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
+## 0.15.2
+
+Released 2026-12-24. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.15.2)
+
+- Use mailbox present mode for the GPU renderer on Wayland
+
+**Full changelog**: https://github.com/Aethar01/onon/compare/0.15.1...0.15.2
+
 ## 0.15.1
 
 Released 2026-12-23. [Downloads](https://github.com/Aethar01/onon/releases/tag/0.15.1)
